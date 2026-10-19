@@ -5,7 +5,7 @@
 @section('content')
 <div class="page-header">
     <div class="page-title">
-        <h2>🔧 Tugas Servis Saya</h2>
+        <h2>Tugas Servis Saya</h2>
         <p>Halo, <strong>{{ auth()->user()->name }}</strong> &bull; {{ now()->isoFormat('dddd, D MMMM Y') }}</p>
     </div>
 </div>
@@ -14,23 +14,22 @@
 <div class="stats-grid">
     <div class="stat-card">
         <div class="stat-num" style="color: var(--accent);">{{ $activeQueues->count() }}</div>
-        <div class="stat-label">🔧 Tugas Aktif</div>
+        <div class="stat-label">Tugas Aktif</div>
     </div>
     <div class="stat-card">
         <div class="stat-num" style="color: var(--success);">{{ $completedToday }}</div>
-        <div class="stat-label">✅ Selesai Hari Ini</div>
+        <div class="stat-label">Selesai Hari Ini</div>
     </div>
 </div>
 
 <!-- TUGAS AKTIF HARI INI -->
 <div class="card">
     <div class="card-header">
-        <h3>⚡ Antrean Aktif Hari Ini</h3>
+        <h3>Antrean Aktif Hari Ini</h3>
     </div>
 
     @if($activeQueues->isEmpty())
         <div style="text-align: center; padding: 3rem; color: var(--text-dim);">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">😊</div>
             <p style="font-size: 1.1rem; font-weight: 600;">Tidak ada tugas aktif saat ini.</p>
             <p style="font-size: 0.9rem; margin-top: 0.4rem;">Menunggu penugasan dari petugas frontdesk.</p>
         </div>
@@ -55,12 +54,12 @@
                             </span>
                         </div>
                         <div style="font-size: 0.9rem; color: var(--text-muted);">
-                            🔧 {{ $queue->service?->nama_layanan ?? 'Servis Umum' }}
+                            {{ $queue->service?->nama_layanan ?? 'Servis Umum' }}
                             &bull; Pelanggan: {{ $queue->kendaraan?->user?->name ?? 'Walk-in' }}
                         </div>
                         @if($queue->catatan_servis)
                             <div style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.3rem;">
-                                📝 {{ str($queue->catatan_servis)->limit(80) }}
+                                {{ str($queue->catatan_servis)->limit(80) }}
                             </div>
                         @endif
                         <div style="margin-top: 0.5rem;">
@@ -72,9 +71,9 @@
                                     default      => '',
                                 };
                                 $statusLabel = match($queue->status) {
-                                    'waiting'    => '⏳ Menunggu',
-                                    'checking'   => '🔍 Pengecekan',
-                                    'in_service' => '🔧 Dalam Servis',
+                                    'waiting'    => 'Menunggu',
+                                    'checking'   => 'Pengecekan',
+                                    'in_service' => 'Dalam Servis',
                                     default      => $queue->status,
                                 };
                             @endphp
@@ -90,7 +89,7 @@
                             @csrf @method('PATCH')
                             <input type="hidden" name="status" value="checking">
                             <button type="submit" class="btn btn-info btn-sm" style="width: 100%; background: #0284c7; color: white;">
-                                🔍 Mulai Pengecekan
+                                Mulai Pengecekan
                             </button>
                         </form>
                     @elseif($queue->status === 'checking')
@@ -98,17 +97,17 @@
                             @csrf @method('PATCH')
                             <input type="hidden" name="status" value="in_service">
                             <button type="submit" class="btn btn-warning btn-sm" style="width: 100%;">
-                                🔧 Mulai Servis
+                                Mulai Servis
                             </button>
                         </form>
                     @elseif($queue->status === 'in_service')
                         <button type="button" class="btn btn-success btn-sm" style="width: 100%;"
                                 onclick="openCompleteModal('{{ route('montir.antrean.update-status', $queue) }}', '{{ $queue->nomor_antrean }}')">
-                            ✅ Tandai Selesai
+                            Tandai Selesai
                         </button>
                     @endif
                     <a href="{{ route('montir.antrean.show', $queue) }}" class="btn btn-secondary btn-sm" style="text-align: center; width: 100%;">
-                        📋 Detail & Catatan
+                        Detail & Catatan
                     </a>
                 </div>
             </div>
@@ -121,14 +120,14 @@
 @if($history->isNotEmpty())
 <div class="card">
     <div class="card-header">
-        <h3>📜 Riwayat Servis Selesai</h3>
+        <h3>Riwayat Servis Selesai</h3>
     </div>
     <div class="table-responsive">
         <table class="table">
             <thead>
                 <tr>
                     <th>No. Antrean</th>
-                    <th>Kendaraan</th>
+                    <th>Sepeda Motor</th>
                     <th>Jenis Servis</th>
                     <th>Pelanggan</th>
                     <th>Tanggal</th>
@@ -156,7 +155,7 @@
 <!-- MODAL KONFIRMASI SELESAI -->
 <div class="modal-overlay" id="modal-complete">
     <div class="modal-box">
-        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">✅ Konfirmasi Servis Selesai</h3>
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Konfirmasi Servis Selesai</h3>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.2rem;">
             Tandai antrean <strong id="modal-nomer"></strong> sebagai selesai?
             Petugas kasir akan dinotifikasi untuk memproses pembayaran.
@@ -172,7 +171,7 @@
             <input type="hidden" name="status" value="completed">
             <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem;">
                 <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
-                <button type="submit" class="btn btn-success">✅ Konfirmasi Selesai</button>
+                <button type="submit" class="btn btn-success">Konfirmasi Selesai</button>
             </div>
         </form>
     </div>

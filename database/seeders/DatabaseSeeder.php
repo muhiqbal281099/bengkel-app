@@ -26,11 +26,11 @@ class DatabaseSeeder extends Seeder
         BengkelSetting::updateOrCreate(
             ['id' => 1],
             [
-                'nama_bengkel' => 'Bengkel Pro Motor & Mobil',
-                'alamat_bengkel' => 'Jl. Raya Otomotif No. 88, Pusat Servis Kendaraan',
+                'nama_bengkel' => 'Bengkel Pro Motor',
+                'alamat_bengkel' => 'Jl. Raya Otomotif No. 88, Pusat Servis Sepeda Motor',
                 'telepon_bengkel' => '0812-3456-7890 / (021) 555-8989',
                 'logo_path' => null,
-                'running_text' => 'Selamat datang di Bengkel Pro! Servis profesional, transparan, dan bergaransi resmi.',
+                'running_text' => 'Selamat datang di Bengkel Pro Motor! Servis berkala, tune up, dan suku cadang asli bergaransi resmi.',
             ]
         );
 

@@ -517,7 +517,12 @@
             @if($bSetting->logo_url)
                 <img src="{{ $bSetting->logo_url }}" alt="Logo" class="brand-logo-img">
             @else
-                <div class="brand-default-icon">🧾</div>
+                <div class="brand-default-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/>
+                        <path d="M8 8v8M8 8h3a2 2 0 0 1 0 4H8M11 12l2.5 4M14 10.5v5.5M14 12h1.5a1.5 1.5 0 0 1 0 3H14"/>
+                    </svg>
+                </div>
             @endif
             <div class="brand-text">
                 <h1>{{ $bSetting->nama_bengkel }}</h1>
@@ -528,22 +533,22 @@
         <ul class="navbar-nav">
             <li>
                 <a href="{{ route('kasir.dashboard') }}" class="nav-link {{ request()->routeIs('kasir.dashboard') ? 'active' : '' }}">
-                    📊 Dashboard
+                    Dashboard
                 </a>
             </li>
             <li>
                 <a href="{{ route('kasir.pos') }}" class="nav-link {{ request()->routeIs('kasir.pos*') ? 'active' : '' }}">
-                    💳 Transaksi / POS
+                    Transaksi / POS
                 </a>
             </li>
             <li>
                 <a href="{{ route('kasir.transactions.index') }}" class="nav-link {{ request()->routeIs('kasir.transactions.index') ? 'active' : '' }}">
-                    📑 Riwayat Pembayaran
+                    Riwayat Pembayaran
                 </a>
             </li>
             <li>
                 <a href="{{ route('home') }}" target="_blank" class="nav-link" title="Buka layar antrean di tab baru">
-                    🖥️ Layar Monitor ↗
+                    Layar Monitor &nearr;
                 </a>
             </li>
         </ul>
@@ -551,7 +556,6 @@
         <div class="navbar-right">
             <!-- THEME TOGGLE (LIGHT / DARK) -->
             <button type="button" class="btn-theme-toggle" onclick="toggleTheme()" title="Ubah Mode Terang / Gelap">
-                <span id="themeIcon">🌙</span>
                 <span id="themeLabel">Mode Gelap</span>
             </button>
 
@@ -572,14 +576,14 @@
     <main class="container">
         @if(session('success'))
             <div class="alert alert-success">
-                <span>✅ {{ session('success') }}</span>
+                <span>{{ session('success') }}</span>
                 <button class="alert-dismiss" onclick="this.parentElement.remove()">✕</button>
             </div>
         @endif
 
         @if(session('error'))
             <div class="alert alert-danger">
-                <span>⚠️ {{ session('error') }}</span>
+                <span>{{ session('error') }}</span>
                 <button class="alert-dismiss" onclick="this.parentElement.remove()">✕</button>
             </div>
         @endif
@@ -602,14 +606,11 @@
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem('app-theme', theme);
 
-            const icon = document.getElementById('themeIcon');
             const label = document.getElementById('themeLabel');
 
             if (theme === 'dark') {
-                if (icon) icon.textContent = '☀️';
                 if (label) label.textContent = 'Mode Terang';
             } else {
-                if (icon) icon.textContent = '🌙';
                 if (label) label.textContent = 'Mode Gelap';
             }
         }

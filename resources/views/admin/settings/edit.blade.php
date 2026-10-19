@@ -79,12 +79,12 @@
         <!-- HEADER -->
         <div class="page-header" style="margin-bottom: 1.5rem;">
             <div class="page-title">
-                <h2>🏢 Profil & Identitas Bengkel</h2>
+                <h2>Profil & Identitas Bengkel</h2>
                 <p>Ubah nama, alamat, kontak, dan logo resmi yang ditampilkan pada sistem, nota transaksi, dan monitor antrean.</p>
             </div>
             <div class="page-actions">
                 <a href="{{ route('home') }}" target="_blank" class="btn btn-secondary">
-                    🖥️ Pratinjau Layar Antrean ↗
+                    Pratinjau Layar Antrean &nearr;
                 </a>
             </div>
         </div>
@@ -104,7 +104,7 @@
                                 <img src="{{ $setting->logo_url }}" alt="Logo Bengkel">
                             @else
                                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(135deg, #1e40af, #2563eb); color: white;">
-                                    <span style="font-size: 1.8rem;">🔧</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77Z"/></svg>
                                     <span style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Default</span>
                                 </div>
                             @endif
@@ -141,7 +141,7 @@
                         id="nama_bengkel" 
                         name="nama_bengkel" 
                         value="{{ old('nama_bengkel', $setting->nama_bengkel) }}" 
-                        placeholder="Contoh: Bengkel Pro Motor & Mobil"
+                        placeholder="Contoh: Bengkel Pro Motor"
                         required>
                     @error('nama_bengkel')
                         <div style="color: var(--danger); font-size: 0.85rem; margin-top: 0.3rem;">{{ $message }}</div>
@@ -195,7 +195,7 @@
                         Kembali
                     </a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2.2rem;">
-                        💾 Simpan Pengaturan Profil
+                        Simpan Pengaturan Profil
                     </button>
                 </div>
             </form>

@@ -283,11 +283,11 @@
     <!-- TOP NAVIGATION -->
     <div class="top-bar-nav">
         <a href="{{ route('home') }}" class="btn-back">
-            ← Monitor Antrean
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Monitor Antrean
         </a>
 
         <button type="button" class="btn-theme-toggle" onclick="toggleTheme()" title="Ubah Mode Terang / Gelap">
-            <span id="themeIcon">🌙</span>
             <span id="themeLabel">Mode Gelap</span>
         </button>
     </div>
@@ -299,22 +299,27 @@
                 @if($setting->logo_url)
                     <img src="{{ $setting->logo_url }}" alt="Logo" class="logo-img">
                 @else
-                    <div class="logo-default">🔧</div>
+                    <div class="logo-default">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
                 @endif
             </div>
             <h1>{{ $setting->nama_bengkel }}</h1>
-            <p>Portal Masuk Staf & Operasional Bengkel</p>
+            <p>Portal Masuk Staf & Operasional Bengkel Sepeda Motor</p>
         </div>
 
         @if($errors->any())
             <div class="alert">
-                ⚠️ {{ $errors->first() }}
+                {{ $errors->first() }}
             </div>
         @endif
 
         @if(session('success'))
             <div class="alert" style="background:#dcfce7; border-color:#86efac; color:#15803d;">
-                ✅ {{ session('success') }}
+                {{ session('success') }}
             </div>
         @endif
 
@@ -354,15 +359,9 @@
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem('app-theme', theme);
 
-            const icon = document.getElementById('themeIcon');
             const label = document.getElementById('themeLabel');
-
-            if (theme === 'dark') {
-                if (icon) icon.textContent = '☀️';
-                if (label) label.textContent = 'Mode Terang';
-            } else {
-                if (icon) icon.textContent = '🌙';
-                if (label) label.textContent = 'Mode Gelap';
+            if (label) {
+                label.textContent = (theme === 'dark') ? 'Mode Terang' : 'Mode Gelap';
             }
         }
 

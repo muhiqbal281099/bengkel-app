@@ -168,7 +168,7 @@
         </div>
         <div class="page-actions">
             <a href="{{ route('admin.spareparts.create') }}" class="btn btn-primary">
-                ➕ Tambah Suku Cadang Baru
+                Tambah Suku Cadang Baru
             </a>
         </div>
     </div>
@@ -179,7 +179,9 @@
             
             <!-- Search -->
             <div class="search-box">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
                 <input 
                     type="text" 
                     name="q" 
@@ -303,7 +305,7 @@
                                         class="btn btn-success btn-sm" 
                                         title="Tambah stok barang masuk"
                                         onclick="openRestockModal('{{ $item->id }}', '{{ addslashes($item->nama_barang) }}', '{{ $item->kode_barang }}', {{ $item->stok }})">
-                                        ⚡ Restock
+                                        Restock
                                     </button>
 
                                     <!-- Tombol Edit -->
@@ -311,7 +313,7 @@
                                         href="{{ route('admin.spareparts.edit', $item) }}" 
                                         class="btn btn-secondary btn-sm" 
                                         title="Edit data suku cadang">
-                                        ✏️ Edit
+                                        Edit
                                     </a>
 
                                     <!-- Tombol Hapus -->
@@ -326,7 +328,7 @@
                                             type="submit" 
                                             class="btn btn-danger btn-sm" 
                                             title="Hapus dari database">
-                                            🗑️
+                                            Hapus
                                         </button>
                                     </form>
                                 </div>
@@ -335,7 +337,6 @@
                     @empty
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 3.5rem 1rem; color: var(--text-muted);">
-                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
                                 <h4 style="color: #e2e8f0; font-size: 1.15rem; margin-bottom: 0.3rem;">Tidak ada suku cadang ditemukan</h4>
                                 <p style="font-size: 0.9rem;">Coba sesuaikan kata kunci pencarian atau bersihkan filter yang aktif.</p>
                             </td>
@@ -380,7 +381,7 @@
     <div class="modal-overlay" id="restockModal">
         <div class="modal-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
-                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-main);">⚡ Penyesuaian / Restock Stok</h3>
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-main);">Penyesuaian / Restock Stok</h3>
                 <button type="button" class="alert-dismiss" onclick="closeRestockModal()">✕</button>
             </div>
 
@@ -404,9 +405,9 @@
                         name="adjustment_type" 
                         id="modalAdjustmentType"
                         style="width: 100%; padding: 0.85rem 1.2rem; background: var(--input-bg); border: 1.5px solid var(--border-color); border-radius: 12px; color: var(--text-main); font-size: 0.95rem;">
-                        <option value="add">➕ Tambah Stok Masuk (Restock Supplier)</option>
-                        <option value="subtract">➖ Kurangi Stok (Barang Rusak / Retur)</option>
-                        <option value="set">🔄 Setel Jumlah Stok Fisik Langsung (Opname)</option>
+                        <option value="add">Tambah Stok Masuk (Restock Supplier)</option>
+                        <option value="subtract">Kurangi Stok (Barang Rusak / Retur)</option>
+                        <option value="set">Setel Jumlah Stok Fisik Langsung (Opname)</option>
                     </select>
                 </div>
 
@@ -426,7 +427,7 @@
 
                 <div style="display: flex; justify-content: flex-end; gap: 0.8rem;">
                     <button type="button" class="btn btn-secondary" onclick="closeRestockModal()">Batal</button>
-                    <button type="submit" class="btn btn-success">✅ Simpan Penyesuaian</button>
+                    <button type="submit" class="btn btn-success">Simpan Penyesuaian</button>
                 </div>
             </form>
         </div>

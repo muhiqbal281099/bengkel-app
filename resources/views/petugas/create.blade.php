@@ -46,11 +46,11 @@
 @section('content')
 <div class="page-header">
     <div class="page-title">
-        <h2>➕ Daftarkan Kendaraan ke Antrean</h2>
-        <p>Pilih kendaraan yang sudah terdaftar, atau daftarkan kendaraan baru.</p>
+        <h2>Daftarkan Sepeda Motor ke Antrean</h2>
+        <p>Pilih sepeda motor yang sudah terdaftar, atau daftarkan unit baru.</p>
     </div>
     <div class="page-actions">
-        <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">← Kembali</a>
+        <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">&larr; Kembali</a>
     </div>
 </div>
 
@@ -58,10 +58,10 @@
     <!-- TAB SWITCHER -->
     <div class="tab-switcher">
         <button type="button" class="tab-btn active" id="tab-existing-btn" onclick="switchTab('existing')">
-            🔍 Cari Kendaraan Terdaftar
+            Cari Motor Terdaftar
         </button>
         <button type="button" class="tab-btn" id="tab-new-btn" onclick="switchTab('new')">
-            🆕 Kendaraan Baru / Walk-in
+            Sepeda Motor Baru / Walk-in
         </button>
     </div>
 
@@ -72,10 +72,10 @@
         <!-- PANEL: KENDARAAN TERDAFTAR -->
         <div class="tab-panel active" id="panel-existing">
             <div class="form-group">
-                <label for="kendaraan_id" class="form-label">Pilih Kendaraan *</label>
+                <label for="kendaraan_id" class="form-label">Pilih Sepeda Motor *</label>
                 <select name="kendaraan_id" id="kendaraan_id"
                         class="form-control {{ $errors->has('kendaraan_id') ? 'is-invalid' : '' }}">
-                    <option value="">-- Pilih kendaraan yang terdaftar --</option>
+                    <option value="">-- Pilih sepeda motor yang terdaftar --</option>
                     @foreach($kendaraans as $kendaraan)
                         <option value="{{ $kendaraan->id }}" {{ old('kendaraan_id') == $kendaraan->id ? 'selected' : '' }}>
                             {{ $kendaraan->no_polisi }} — {{ $kendaraan->merk }} {{ $kendaraan->model }}
@@ -113,7 +113,7 @@
             </div>
             <div class="form-row">
                 <div class="form-group">
-                    <label for="merk" class="form-label">Merek Kendaraan *</label>
+                    <label for="merk" class="form-label">Merek Motor *</label>
                     <input type="text" name="merk" id="merk"
                            class="form-control {{ $errors->has('merk') ? 'is-invalid' : '' }}"
                            value="{{ old('merk') }}" placeholder="Contoh: Honda, Yamaha, Suzuki">
@@ -122,7 +122,7 @@
                     @enderror
                 </div>
                 <div class="form-group">
-                    <label for="model_kendaraan" class="form-label">Model Kendaraan *</label>
+                    <label for="model_kendaraan" class="form-label">Model Motor *</label>
                     <input type="text" name="model_kendaraan" id="model_kendaraan"
                            class="form-control {{ $errors->has('model_kendaraan') ? 'is-invalid' : '' }}"
                            value="{{ old('model_kendaraan') }}" placeholder="Contoh: Vario 160 CBS">
@@ -132,7 +132,7 @@
                 </div>
             </div>
             <div class="form-group" style="max-width: 200px;">
-                <label for="tahun" class="form-label">Tahun Kendaraan *</label>
+                <label for="tahun" class="form-label">Tahun Motor *</label>
                 <input type="number" name="tahun" id="tahun"
                        class="form-control {{ $errors->has('tahun') ? 'is-invalid' : '' }}"
                        value="{{ old('tahun', date('Y')) }}" min="1970" max="{{ date('Y') }}">
@@ -150,7 +150,7 @@
                 <label for="service_id" class="form-label">Jenis Layanan Servis *</label>
                 <select name="service_id" id="service_id"
                         class="form-control {{ $errors->has('service_id') ? 'is-invalid' : '' }}" required>
-                    <option value="">-- Pilih jenis servis --</option>
+                    <option value="">-- Pilih jenis servis sepeda motor --</option>
                     @foreach($services as $service)
                         <option value="{{ $service->id }}" {{ old('service_id') == $service->id ? 'selected' : '' }}>
                             {{ $service->nama_layanan }} — Rp {{ number_format($service->biaya, 0, ',', '.') }}
@@ -173,7 +173,7 @@
                         </option>
                     @endforeach
                 </select>
-                <div class="hint">💡 Bisa ditugaskan belakangan setelah pengecekan.</div>
+                <div class="hint">Bisa ditugaskan belakangan setelah pengecekan awal.</div>
             </div>
         </div>
 
@@ -186,7 +186,7 @@
         <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 0.5rem;">
             <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">Batal</a>
             <button type="submit" class="btn btn-accent" id="btn-submit-antrean">
-                🎫 Daftarkan ke Antrean
+                Daftarkan ke Antrean
             </button>
         </div>
     </form>

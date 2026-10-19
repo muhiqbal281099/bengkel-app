@@ -83,12 +83,12 @@
         <!-- HEADER -->
         <div class="page-header" style="margin-bottom: 1.5rem;">
             <div class="page-title">
-                <h2>✏️ Ubah Data Suku Cadang</h2>
+                <h2>Ubah Data Suku Cadang</h2>
                 <p>Memperbarui rincian informasi suku cadang <strong>{{ $sparepart->nama_barang }}</strong>.</p>
             </div>
             <div class="page-actions">
                 <a href="{{ route('admin.spareparts.index') }}" class="btn btn-secondary">
-                    ← Kembali ke Katalog
+                    Kembali ke Katalog
                 </a>
             </div>
         </div>
@@ -197,7 +197,7 @@
                         Batal
                     </a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
-                        💾 Simpan Perubahan
+                        Simpan Perubahan
                     </button>
                 </div>
             </form>

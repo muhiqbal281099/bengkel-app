@@ -562,10 +562,10 @@
             <div class="bengkel-info">
                 <h1>{{ $setting->nama_bengkel }}</h1>
                 <p class="alamat">
-                    <span>📍</span> {{ $setting->alamat_bengkel ?? 'Sistem Antrean Layanan Bengkel Terpadu' }}
+                    {{ $setting->alamat_bengkel ?? 'Sistem Antrean Layanan Bengkel Terpadu' }}
                 </p>
                 @if($setting->telepon_bengkel)
-                    <p class="kontak">📞 Layanan Pelanggan: {{ $setting->telepon_bengkel }}</p>
+                    <p class="kontak">Layanan Pelanggan: {{ $setting->telepon_bengkel }}</p>
                 @endif
             </div>
         </div>
@@ -580,12 +580,11 @@
                 <!-- TOMBOL THEME TOGGLE (LIGHT / DARK) -->
                 <button type="button" class="btn-theme-toggle" id="themeToggleBtn" onclick="toggleTheme()"
                     title="Ubah Mode Terang / Gelap">
-                    <span id="themeIcon">🌙</span>
                     <span id="themeLabel">Mode Gelap</span>
                 </button>
 
                 <a href="{{ route('login') }}" class="btn-login">
-                    <span>🔐</span> Staff Login
+                    Staff Login
                 </a>
             </div>
         </div>
@@ -597,7 +596,7 @@
         <!-- STATUS SUMMARY BAR -->
         <div class="queue-summary-bar">
             <div class="summary-title">
-                <span>📋</span> Status Antrean Hari Ini: <strong>{{ $queues->count() }} Kendaraan Aktif</strong>
+                Status Antrean Hari Ini: <strong>{{ $queues->count() }} Sepeda Motor</strong>
             </div>
 
             <div class="summary-badges">
@@ -634,7 +633,7 @@
 
                         $statusText = match ($q->status) {
                             'waiting' => 'Menunggu Giliran',
-                            'checking' => 'Pengecekan Kendaraan',
+                            'checking' => 'Pengecekan Motor',
                             'in_service' => 'Sedang Diservis',
                             'completed' => 'Selesai Servis',
                             default => strtoupper($q->status)
@@ -658,7 +657,7 @@
                                 <span class="plat-nomor">{{ $q->kendaraan->no_polisi ?? '-' }}</span>
                             </div>
                             <div class="detail-item">
-                                <span class="detail-label">Kendaraan:</span>
+                                <span class="detail-label">Sepeda Motor:</span>
                                 <span class="detail-value">{{ $q->kendaraan->merk ?? '' }}
                                     {{ $q->kendaraan->model ?? '' }}</span>
                             </div>
@@ -679,7 +678,7 @@
             <div class="empty-state">
                 <div class="empty-icon"></div>
                 <h2>Belum Ada Antrean Aktif Saat Ini</h2>
-                <p>Silakan daftarkan kendaraan Anda di loket meja depan untuk mendapatkan nomor antrean servis.</p>
+                <p>Silakan daftarkan sepeda motor Anda di loket meja depan untuk mendapatkan nomor antrean servis.</p>
             </div>
         @endif
 
@@ -706,14 +705,11 @@
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem('app-theme', theme);
 
-            const icon = document.getElementById('themeIcon');
             const label = document.getElementById('themeLabel');
 
             if (theme === 'dark') {
-                if (icon) icon.textContent = '☀️';
                 if (label) label.textContent = 'Mode Terang';
             } else {
-                if (icon) icon.textContent = '🌙';
                 if (label) label.textContent = 'Mode Gelap';
             }
         }

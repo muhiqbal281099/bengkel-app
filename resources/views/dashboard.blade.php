@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Bengkel Pro</title>
+    <title>Dashboard - Bengkel Pro Motor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@
 <body>
 
     <nav class="navbar">
-        <h2>Bengkel Pro</h2>
+        <h2>Bengkel Pro Motor</h2>
         <div class="nav-actions">
             <span>Halo, <strong>{{ auth()->user()->name }}</strong></span>
             <span class="badge">Role: {{ strtoupper(auth()->user()->role) }}</span>

@@ -27,7 +27,7 @@
             </h2>
             @if($bSetting->alamat_bengkel)
                 <p style="margin: 0.15rem 0 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.2;">
-                    📍 {{ $bSetting->alamat_bengkel }}
+                    {{ $bSetting->alamat_bengkel }}
                 </p>
             @endif
         </div>

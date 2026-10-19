@@ -60,7 +60,7 @@ class PetugasFrontdeskTest extends TestCase
         $response = $this->actingAs($this->petugas)->get(route('petugas.antrean.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('Daftarkan Kendaraan ke Antrean');
+        $response->assertSee('Daftarkan Sepeda Motor ke Antrean');
     }
 
     public function test_petugas_can_register_queue_for_existing_kendaraan(): void

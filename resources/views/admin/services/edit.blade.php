@@ -83,12 +83,12 @@
         <!-- HEADER -->
         <div class="page-header" style="margin-bottom: 1.5rem;">
             <div class="page-title">
-                <h2>✏️ Ubah Layanan Servis</h2>
+                <h2>Ubah Layanan Servis</h2>
                 <p>Perbarui tarif atau rincian tindakan untuk <strong>{{ $service->nama_layanan }}</strong>.</p>
             </div>
             <div class="page-actions">
                 <a href="{{ route('admin.services.index') }}" class="btn btn-secondary">
-                    ← Kembali ke Daftar Jasa
+                    &larr; Kembali ke Daftar Jasa
                 </a>
             </div>
         </div>
@@ -167,7 +167,7 @@
                         Batal
                     </a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
-                        💾 Simpan Perubahan
+                        Simpan Perubahan
                     </button>
                 </div>
             </form>

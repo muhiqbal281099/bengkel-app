@@ -83,12 +83,12 @@
         <!-- HEADER -->
         <div class="page-header" style="margin-bottom: 1.5rem;">
             <div class="page-title">
-                <h2>➕ Tambah Layanan Servis Baru</h2>
+                <h2>Tambah Layanan Servis Baru</h2>
                 <p>Daftarkan tindakan servis baru beserta tarif ongkos kerja dan estimasi durasi.</p>
             </div>
             <div class="page-actions">
                 <a href="{{ route('admin.services.index') }}" class="btn btn-secondary">
-                    ← Kembali ke Daftar Jasa
+                    &larr; Kembali ke Daftar Jasa
                 </a>
             </div>
         </div>
@@ -170,7 +170,7 @@
                         Batal
                     </a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
-                        💾 Simpan Layanan Servis
+                        Simpan Layanan Servis
                     </button>
                 </div>
             </form>

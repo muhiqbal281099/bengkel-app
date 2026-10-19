@@ -83,12 +83,12 @@
         <!-- HEADER -->
         <div class="page-header" style="margin-bottom: 1.5rem;">
             <div class="page-title">
-                <h2>➕ Tambah Suku Cadang Baru</h2>
+                <h2>Tambah Suku Cadang Baru</h2>
                 <p>Masukkan rincian data komponen suku cadang untuk ditambahkan ke inventaris bengkel.</p>
             </div>
             <div class="page-actions">
                 <a href="{{ route('admin.spareparts.index') }}" class="btn btn-secondary">
-                    ← Kembali ke Katalog
+                    Kembali ke Katalog
                 </a>
             </div>
         </div>
@@ -201,7 +201,7 @@
                         Batal
                     </a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
-                        💾 Simpan ke Inventaris
+                        Simpan ke Inventaris
                     </button>
                 </div>
             </form>

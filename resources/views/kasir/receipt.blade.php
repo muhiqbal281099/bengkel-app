@@ -184,15 +184,15 @@
         <!-- ACTION BAR -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;" class="no-print">
             <a href="{{ route('kasir.dashboard') }}" class="btn btn-secondary">
-                ← Kembali ke Kasir
+                &larr; Kembali ke Kasir
             </a>
 
             <div style="display: flex; gap: 0.8rem;">
                 <button type="button" class="btn btn-primary" onclick="window.print()">
-                    🖨️ Cetak Nota Pembayaran
+                    Cetak Nota Pembayaran
                 </button>
                 <a href="{{ route('kasir.pos') }}" class="btn btn-success">
-                    ➕ Transaksi Baru
+                    Transaksi Baru
                 </a>
             </div>
         </div>
@@ -205,8 +205,8 @@
                 @if($setting->logo_url)
                     <img src="{{ $setting->logo_url }}" alt="Logo" class="receipt-logo">
                 @else
-                    <div style="width: 55px; height: 55px; border-radius: 10px; background: #1e40af; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.6rem;">
-                        🔧
+                    <div style="width: 55px; height: 55px; border-radius: 10px; background: #1e40af; display: flex; align-items: center; justify-content: center; color: white;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77Z"/><circle cx="18" cy="18" r="3"/></svg>
                     </div>
                 @endif
 
@@ -242,7 +242,7 @@
                     <span class="meta-val">{{ $transaction->kasir->name ?? 'Kasir Utama' }}</span>
                 </div>
                 <div class="meta-row">
-                    <span class="meta-label">Kendaraan:</span>
+                    <span class="meta-label">Sepeda Motor:</span>
                     <span class="meta-val">{{ ($transaction->queue->kendaraan->merk ?? '') . ' ' . ($transaction->queue->kendaraan->model ?? '') }}</span>
                 </div>
                 <div class="meta-row">
@@ -269,7 +269,7 @@
                     <!-- JASA SERVIS -->
                     <tr>
                         <td>
-                            <strong>[JASA] {{ $transaction->queue->service->nama_layanan ?? 'Servis Kendaraan' }}</strong>
+                            <strong>[JASA] {{ $transaction->queue->service->nama_layanan ?? 'Servis Sepeda Motor' }}</strong>
                             <div style="font-size: 0.78rem; color: #64748b;">
                                 Durasi estimasi: {{ $transaction->queue->service->durasi_estimasi ?? '-' }} Menit
                             </div>
@@ -333,7 +333,7 @@
             <!-- FOOTER -->
             <div class="receipt-footer">
                 <p><strong>GARANSI SERVIS:</strong> Berlaku selama 7 hari atau 500 KM sejak nota ini diterbitkan.</p>
-                <p style="margin-top: 0.3rem;">Terima kasih telah mempercayakan perawatan kendaraan Anda di <strong>{{ $setting->nama_bengkel }}</strong>.</p>
+                <p style="margin-top: 0.3rem;">Terima kasih telah mempercayakan perawatan sepeda motor Anda di <strong>{{ $setting->nama_bengkel }}</strong>.</p>
             </div>
 
         </div>

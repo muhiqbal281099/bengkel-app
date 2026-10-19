@@ -5,12 +5,12 @@
 @section('content')
 <div class="page-header">
     <div class="page-title">
-        <h2>📋 Manajemen Antrean Hari Ini</h2>
-        <p>{{ now()->isoFormat('dddd, D MMMM Y') }} &bull; Total: {{ $todayQueues->count() }} kendaraan terdaftar</p>
+        <h2>Manajemen Antrean Hari Ini</h2>
+        <p>{{ now()->isoFormat('dddd, D MMMM Y') }} &bull; Total: {{ $todayQueues->count() }} sepeda motor terdaftar</p>
     </div>
     <div class="page-actions">
         <a href="{{ route('petugas.antrean.create') }}" class="btn btn-accent" id="btn-daftar-kendaraan">
-            ➕ Daftarkan Kendaraan Baru
+            Daftarkan Motor Baru
         </a>
     </div>
 </div>
@@ -19,30 +19,30 @@
 <div class="stats-grid">
     <div class="stat-card">
         <div class="stat-num" style="color: var(--warning);">{{ $stats['waiting'] }}</div>
-        <div class="stat-label">⏳ Menunggu</div>
+        <div class="stat-label">Menunggu</div>
     </div>
     <div class="stat-card">
         <div class="stat-num" style="color: var(--info, #0284c7);">{{ $stats['checking'] }}</div>
-        <div class="stat-label">🔍 Pengecekan</div>
+        <div class="stat-label">Pengecekan</div>
     </div>
     <div class="stat-card">
         <div class="stat-num" style="color: var(--accent);">{{ $stats['in_service'] }}</div>
-        <div class="stat-label">🔧 Dalam Servis</div>
+        <div class="stat-label">Dalam Servis</div>
     </div>
     <div class="stat-card">
         <div class="stat-num" style="color: var(--success);">{{ $stats['completed'] }}</div>
-        <div class="stat-label">✅ Selesai</div>
+        <div class="stat-label">Selesai</div>
     </div>
     <div class="stat-card">
         <div class="stat-num" style="color: var(--text-dim);">{{ $stats['cancelled'] }}</div>
-        <div class="stat-label">❌ Dibatalkan</div>
+        <div class="stat-label">Dibatalkan</div>
     </div>
 </div>
 
 <!-- DAFTAR ANTREAN -->
 <div class="card">
     <div class="card-header">
-        <h3>🚗 Daftar Antrean — {{ now()->format('d/m/Y') }}</h3>
+        <h3>Daftar Antrean — {{ now()->format('d/m/Y') }}</h3>
         <span style="font-size: 0.85rem; color: var(--text-dim);">
             Klik baris untuk kelola antrean
         </span>
@@ -50,9 +50,8 @@
 
     @if($todayQueues->isEmpty())
         <div style="text-align: center; padding: 3rem; color: var(--text-dim);">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">🏁</div>
             <p style="font-size: 1.1rem; font-weight: 600;">Belum ada antrean hari ini.</p>
-            <p style="margin-top: 0.5rem;">Daftarkan kendaraan pertama menggunakan tombol di atas.</p>
+            <p style="margin-top: 0.5rem;">Daftarkan sepeda motor pertama menggunakan tombol di atas.</p>
         </div>
     @else
         <div class="table-responsive">
@@ -60,7 +59,7 @@
                 <thead>
                     <tr>
                         <th>No. Antrean</th>
-                        <th>Kendaraan</th>
+                        <th>Sepeda Motor</th>
                         <th>Pelanggan</th>
                         <th>Jenis Servis</th>
                         <th>Mekanik</th>
@@ -102,11 +101,11 @@
                                     default      => '',
                                 };
                                 $statusLabel = match($queue->status) {
-                                    'waiting'    => '⏳ Menunggu',
-                                    'checking'   => '🔍 Pengecekan',
-                                    'in_service' => '🔧 Dalam Servis',
-                                    'completed'  => '✅ Selesai',
-                                    'cancelled'  => '❌ Dibatalkan',
+                                    'waiting'    => 'Menunggu',
+                                    'checking'   => 'Pengecekan',
+                                    'in_service' => 'Dalam Servis',
+                                    'completed'  => 'Selesai',
+                                    'cancelled'  => 'Dibatalkan',
                                     default      => $queue->status,
                                 };
                             @endphp
@@ -117,7 +116,7 @@
                         </td>
                         <td style="text-align: center;">
                             <a href="{{ route('petugas.antrean.show', $queue) }}" class="btn btn-secondary btn-sm">
-                                ✏️ Kelola
+                                Kelola
                             </a>
                         </td>
                     </tr>

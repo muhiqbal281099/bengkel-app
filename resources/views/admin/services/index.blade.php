@@ -7,12 +7,12 @@
     <!-- PAGE HEADER -->
     <div class="page-header">
         <div class="page-title">
-            <h2>⚙️ Master Jasa & Layanan Servis</h2>
-            <p>Atur katalog tindakan servis kendaraan, durasi estimasi pengerjaan montir, dan tarif ongkos kerja.</p>
+            <h2>Master Jasa & Layanan Servis</h2>
+            <p>Atur katalog tindakan servis sepeda motor, durasi estimasi pengerjaan montir, dan tarif ongkos kerja.</p>
         </div>
         <div class="page-actions">
             <a href="{{ route('admin.services.create') }}" class="btn btn-primary">
-                ➕ Tambah Layanan Servis Baru
+                Tambah Layanan Servis Baru
             </a>
         </div>
     </div>
@@ -44,7 +44,7 @@
                             </td>
                             <td>
                                 <span class="badge badge-warning">
-                                    ⏱️ {{ $service->durasi_estimasi }} Menit
+                                    {{ $service->durasi_estimasi }} Menit
                                 </span>
                             </td>
                             <td style="color: var(--text-muted); font-size: 0.9rem; max-width: 320px;">
@@ -61,7 +61,7 @@
                                         href="{{ route('admin.services.edit', $service) }}" 
                                         class="btn btn-secondary btn-sm"
                                         title="Ubah data jasa">
-                                        ✏️ Edit
+                                        Edit
                                     </a>
                                     <form 
                                         method="POST" 
@@ -74,7 +74,7 @@
                                             type="submit" 
                                             class="btn btn-danger btn-sm"
                                             title="Hapus layanan">
-                                            🗑️
+                                            Hapus
                                         </button>
                                     </form>
                                 </div>

@@ -5,11 +5,11 @@
 @section('content')
 <div class="page-header">
     <div class="page-title">
-        <h2>🎫 Detail Antrean {{ $queue->nomor_antrean }}</h2>
+        <h2>Detail Antrean {{ $queue->nomor_antrean }}</h2>
         <p>Kelola status, penugasan mekanik, dan catatan servis.</p>
     </div>
     <div class="page-actions">
-        <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">← Kembali ke Daftar</a>
+        <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">&larr; Kembali ke Daftar</a>
     </div>
 </div>
 
@@ -18,7 +18,7 @@
     <!-- INFO KENDARAAN & SERVIS -->
     <div class="card" style="margin-bottom: 0;">
         <div class="card-header">
-            <h3>🚗 Informasi Kendaraan</h3>
+            <h3>Informasi Sepeda Motor</h3>
         </div>
 
         <table style="width: 100%; border-collapse: collapse;">
@@ -27,7 +27,7 @@
                     ['No. Antrean',  $queue->nomor_antrean],
                     ['Pelanggan',    $queue->kendaraan->user->name ?? 'Walk-in'],
                     ['No. Polisi',   $queue->kendaraan->no_polisi],
-                    ['Kendaraan',    $queue->kendaraan->merk . ' ' . $queue->kendaraan->model . ' (' . $queue->kendaraan->tahun . ')'],
+                    ['Sepeda Motor', $queue->kendaraan->merk . ' ' . $queue->kendaraan->model . ' (' . $queue->kendaraan->tahun . ')'],
                     ['Jenis Servis', $queue->service->nama_layanan],
                     ['Biaya Jasa',   'Rp ' . number_format($queue->service->biaya, 0, ',', '.')],
                     ['Mekanik',      $queue->montor->name ?? '— Belum ditugaskan'],
@@ -57,11 +57,11 @@
                             default      => '',
                         };
                         $statusLabel = match($queue->status) {
-                            'waiting'    => '⏳ Menunggu',
-                            'checking'   => '🔍 Pengecekan',
-                            'in_service' => '🔧 Dalam Servis',
-                            'completed'  => '✅ Selesai',
-                            'cancelled'  => '❌ Dibatalkan',
+                            'waiting'    => 'Menunggu',
+                            'checking'   => 'Pengecekan',
+                            'in_service' => 'Dalam Servis',
+                            'completed'  => 'Selesai',
+                            'cancelled'  => 'Dibatalkan',
                             default      => $queue->status,
                         };
                     @endphp
@@ -73,7 +73,7 @@
         @if($queue->catatan_servis)
             <div style="margin-top: 1.2rem; padding: 1rem; background: var(--surface-secondary); border-radius: 10px; border-left: 3px solid var(--accent);">
                 <div style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 0.4rem;">
-                    📝 Catatan Keluhan
+                    Catatan Keluhan
                 </div>
                 <p style="font-size: 0.95rem; color: var(--text-main);">{{ $queue->catatan_servis }}</p>
             </div>
@@ -82,7 +82,7 @@
         @if($queue->transaction)
             <div style="margin-top: 1rem; padding: 0.8rem 1rem; background: #dcfce7; border-radius: 10px; border: 1px solid #86efac;">
                 <span style="font-size: 0.88rem; font-weight: 700; color: #15803d;">
-                    💳 Sudah dibayar — Total: Rp {{ number_format($queue->transaction->total_pembayaran, 0, ',', '.') }}
+                    Sudah dibayar — Total: Rp {{ number_format($queue->transaction->total_pembayaran, 0, ',', '.') }}
                 </span>
             </div>
         @endif
@@ -91,12 +91,11 @@
     <!-- FORM UPDATE STATUS -->
     <div class="card" style="margin-bottom: 0;">
         <div class="card-header">
-            <h3>✏️ Perbarui Status Antrean</h3>
+            <h3>Perbarui Status Antrean</h3>
         </div>
 
         @if($queue->status === 'completed' && $queue->transaction)
             <div style="text-align: center; padding: 2rem; color: var(--text-dim);">
-                <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">🎉</div>
                 <p style="font-weight: 700; font-size: 1rem;">Servis dan Pembayaran Selesai</p>
                 <p style="font-size: 0.9rem; margin-top: 0.3rem;">Antrean ini sudah lunas dan tidak bisa diubah.</p>
             </div>
@@ -108,11 +107,11 @@
                 <div class="form-group">
                     <label for="status" class="form-label">Status Baru *</label>
                     <select name="status" id="status" class="form-control" required>
-                        <option value="waiting"    {{ $queue->status === 'waiting'    ? 'selected' : '' }}>⏳ Menunggu</option>
-                        <option value="checking"   {{ $queue->status === 'checking'   ? 'selected' : '' }}>🔍 Pengecekan</option>
-                        <option value="in_service" {{ $queue->status === 'in_service' ? 'selected' : '' }}>🔧 Dalam Servis</option>
-                        <option value="completed"  {{ $queue->status === 'completed'  ? 'selected' : '' }}>✅ Selesai</option>
-                        <option value="cancelled"  {{ $queue->status === 'cancelled'  ? 'selected' : '' }}>❌ Dibatalkan</option>
+                        <option value="waiting"    {{ $queue->status === 'waiting'    ? 'selected' : '' }}>Menunggu</option>
+                        <option value="checking"   {{ $queue->status === 'checking'   ? 'selected' : '' }}>Pengecekan</option>
+                        <option value="in_service" {{ $queue->status === 'in_service' ? 'selected' : '' }}>Dalam Servis</option>
+                        <option value="completed"  {{ $queue->status === 'completed'  ? 'selected' : '' }}>Selesai</option>
+                        <option value="cancelled"  {{ $queue->status === 'cancelled'  ? 'selected' : '' }}>Dibatalkan</option>
                     </select>
                 </div>
 
@@ -136,7 +135,7 @@
 
                 <div style="display: flex; gap: 1rem; justify-content: flex-end;">
                     <a href="{{ route('petugas.dashboard') }}" class="btn btn-secondary">Batal</a>
-                    <button type="submit" class="btn btn-accent">💾 Simpan Perubahan</button>
+                    <button type="submit" class="btn btn-accent">Simpan Perubahan</button>
                 </div>
             </form>
         @endif

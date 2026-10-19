@@ -80,7 +80,7 @@
         </div>
         <div class="page-actions">
             <a href="{{ route('kasir.pos') }}" class="btn btn-primary" style="padding: 0.75rem 1.6rem; font-size: 1rem;">
-                💳 Buka Kasir / Transaksi Baru
+                Buka Kasir / Transaksi Baru
             </a>
         </div>
     </div>
@@ -88,7 +88,11 @@
     <!-- METRICS -->
     <div class="stats-grid">
         <div class="stat-card">
-            <div class="stat-icon green">💰</div>
+            <div class="stat-icon green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6v12M4 6h4a3 3 0 0 1 0 6H4M8 12l4 6M14 9v9M14 11.5h2.5a2.5 2.5 0 0 1 0 5H14"/>
+                </svg>
+            </div>
             <div class="stat-info">
                 <div class="stat-title">Omzet Hari Ini</div>
                 <div class="stat-val" style="color: var(--success);">
@@ -99,7 +103,9 @@
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon blue">🧾</div>
+            <div class="stat-icon blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
             <div class="stat-info">
                 <div class="stat-title">Transaksi Berhasil</div>
                 <div class="stat-val">{{ $totalCountToday }}</div>
@@ -108,13 +114,15 @@
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon amber">⏳</div>
+            <div class="stat-icon amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
             <div class="stat-info">
                 <div class="stat-title">Menunggu Pembayaran</div>
                 <div class="stat-val" style="color: {{ $unpaidQueues->count() > 0 ? 'var(--warning)' : 'var(--text-main)' }};">
                     {{ $unpaidQueues->count() }}
                 </div>
-                <div class="stat-sub">Kendaraan aktif di bengkel</div>
+                <div class="stat-sub">Sepeda motor aktif di bengkel</div>
             </div>
         </div>
     </div>
@@ -122,7 +130,7 @@
     <!-- DAFTAR ANTREAN SIAP BAYAR -->
     <div class="card">
         <div class="card-header">
-            <h3>🚗 Antrean Kendaraan yang Belum Diproses Kasir</h3>
+            <h3>Antrean Sepeda Motor yang Belum Diproses Kasir</h3>
             <span class="badge badge-warning">{{ $unpaidQueues->count() }} Menunggu</span>
         </div>
 
@@ -132,7 +140,7 @@
                     <tr>
                         <th style="width: 100px;">Antrean</th>
                         <th>Nomor Polisi</th>
-                        <th>Kendaraan & Pelanggan</th>
+                        <th>Motor & Pelanggan</th>
                         <th>Layanan Servis</th>
                         <th>Tarif Jasa</th>
                         <th>Mekanik</th>
@@ -154,7 +162,7 @@
                             <td>
                                 <strong style="color: var(--text-main);">{{ $q->kendaraan->merk ?? '' }} {{ $q->kendaraan->model ?? '' }}</strong>
                                 <div style="font-size: 0.82rem; color: var(--text-muted);">
-                                    👤 {{ $q->kendaraan->user->name ?? 'Pelanggan Umum' }}
+                                    {{ $q->kendaraan->user->name ?? 'Pelanggan Umum' }}
                                 </div>
                             </td>
                             <td>
@@ -168,7 +176,7 @@
                             <td>{{ $q->montor->name ?? '-' }}</td>
                             <td>
                                 @if($q->status === 'completed')
-                                    <span class="badge badge-safe" style="background:#dcfce7; color:#15803d; border:1px solid #86efac;">✅ Siap Bayar</span>
+                                    <span class="badge badge-safe" style="background:#dcfce7; color:#15803d; border:1px solid #86efac;">Siap Bayar</span>
                                 @elseif($q->status === 'in_service')
                                     <span class="badge badge-safe">Dikerjakan</span>
                                 @elseif($q->status === 'checking')
@@ -179,14 +187,14 @@
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('kasir.pos', ['queue_id' => $q->id]) }}" class="btn btn-primary btn-sm">
-                                    💳 Proses Bayar →
+                                    Proses Bayar &rarr;
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="8" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
-                                ✅ Seluruh antrean hari ini telah lunas dibayar.
+                                Seluruh antrean hari ini telah lunas dibayar.
                             </td>
                         </tr>
                     @endforelse
@@ -198,9 +206,9 @@
     <!-- TRANSAKSI TERAKHIR HARI INI -->
     <div class="card">
         <div class="card-header">
-            <h3>📑 Transaksi Selesai Hari Ini</h3>
+            <h3>Transaksi Selesai Hari Ini</h3>
             <a href="{{ route('kasir.transactions.index') }}" class="btn btn-secondary btn-sm">
-                Lihat Semua Riwayat →
+                Lihat Semua Riwayat &rarr;
             </a>
         </div>
 
@@ -211,7 +219,7 @@
                         <th>No. Nota</th>
                         <th>Waktu</th>
                         <th>Nomor Polisi</th>
-                        <th>Pemilik Kendaraan</th>
+                        <th>Pemilik Motor</th>
                         <th>Layanan Servis</th>
                         <th>Metode</th>
                         <th>Total Pembayaran</th>
@@ -246,7 +254,7 @@
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('kasir.transactions.receipt', $trans) }}" target="_blank" class="btn btn-secondary btn-sm">
-                                    🖨️ Cetak Nota
+                                    Cetak Nota
                                 </a>
                             </td>
                         </tr>

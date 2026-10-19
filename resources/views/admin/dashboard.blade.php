@@ -168,10 +168,10 @@
         </div>
         <div class="page-actions">
             <a href="{{ route('admin.spareparts.create') }}" class="btn btn-primary">
-                ➕ Tambah Suku Cadang
+                Tambah Suku Cadang
             </a>
             <a href="{{ route('admin.services.create') }}" class="btn btn-secondary">
-                ⚙️ Tambah Jasa Servis
+                Tambah Jasa Servis
             </a>
         </div>
     </div>
@@ -181,7 +181,9 @@
         <div class="stat-card blue">
             <div class="stat-header">
                 <span class="stat-title">Katalog Suku Cadang</span>
-                <div class="stat-icon blue">📦</div>
+                <div class="stat-icon blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
             </div>
             <div class="stat-value">{{ $totalItems }}</div>
             <div class="stat-sub">Item sparepart terdaftar</div>
@@ -190,7 +192,9 @@
         <div class="stat-card green">
             <div class="stat-header">
                 <span class="stat-title">Total Stok Fisik</span>
-                <div class="stat-icon green">🔢</div>
+                <div class="stat-icon green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
             </div>
             <div class="stat-value">{{ number_format($totalStockUnits, 0, ',', '.') }}</div>
             <div class="stat-sub">Unit suku cadang siap pakai</div>
@@ -199,7 +203,11 @@
         <div class="stat-card purple">
             <div class="stat-header">
                 <span class="stat-title">Valuasi Inventaris</span>
-                <div class="stat-icon purple">💰</div>
+                <div class="stat-icon purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 6v12M4 6h4a3 3 0 0 1 0 6H4M8 12l4 6M14 9v9M14 11.5h2.5a2.5 2.5 0 0 1 0 5H14"/>
+                    </svg>
+                </div>
             </div>
             <div class="stat-value" style="font-size: 1.65rem;">Rp {{ number_format($totalValuation, 0, ',', '.') }}</div>
             <div class="stat-sub">Estimasi nilai total aset barang</div>
@@ -208,7 +216,9 @@
         <div class="stat-card amber">
             <div class="stat-header">
                 <span class="stat-title">Perlu Perhatian</span>
-                <div class="stat-icon amber">⚠️</div>
+                <div class="stat-icon amber">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
             </div>
             <div class="stat-value" style="color: {{ $lowStockCount > 0 ? '#f87171' : '#34d399' }};">
                 {{ $lowStockCount }}
@@ -222,7 +232,6 @@
         <div class="warning-banner">
             <div class="warning-header">
                 <div class="warning-title">
-                    <span>🚨</span>
                     <span>Peringatan: Terdapat {{ $lowStockCount }} suku cadang dengan stok menipis (≤ 5 unit)!</span>
                 </div>
                 <a href="{{ route('admin.spareparts.index', ['status' => 'low']) }}" class="btn btn-warning btn-sm">
@@ -255,15 +264,14 @@
                                         <span class="badge badge-warning">Kritis ({{ $item->stok }})</span>
                                     @endif
                                 </td>
-                                <td>Rp {{ number_format($item->harga_jual, 0, ',', '.') }}</td>
-                                <td style="text-align: right;">
+                                <td>Rp {{ number_format($item->harga_jual, 0, ',', '.') }}</td                                <td style="text-align: right;">
                                     <button 
-                                        type="button" 
-                                        class="btn btn-success btn-sm"
-                                        onclick="openRestockModal('{{ $item->id }}', '{{ addslashes($item->nama_barang) }}', '{{ $item->kode_barang }}', {{ $item->stok }})">
-                                        ⚡ Restock Cepat
-                                    </button>
-                                </td>
+                                         type="button" 
+                                         class="btn btn-success btn-sm"
+                                         onclick="openRestockModal('{{ $item->id }}', '{{ addslashes($item->nama_barang) }}', '{{ $item->kode_barang }}', {{ $item->stok }})">
+                                         Restock Cepat
+                                     </button>
+                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -278,9 +286,9 @@
         <!-- KOLOM KIRI: SUKU CADANG TERBARU -->
         <div class="card">
             <div class="card-header">
-                <h3>📦 Suku Cadang Baru Ditambahkan</h3>
+                <h3>Suku Cadang Baru Ditambahkan</h3>
                 <a href="{{ route('admin.spareparts.index') }}" class="btn btn-secondary btn-sm">
-                    Katalog Lengkap →
+                    Katalog Lengkap &rarr;
                 </a>
             </div>
 
@@ -330,7 +338,7 @@
             <!-- DISTRIBUSI KATEGORI -->
             <div class="card" style="margin-bottom: 0;">
                 <div class="card-header">
-                    <h3>📂 Kategori Suku Cadang</h3>
+                    <h3>Kategori Suku Cadang</h3>
                     <span class="badge badge-category">{{ $categories->count() }} Kategori</span>
                 </div>
 
@@ -352,18 +360,18 @@
             <!-- JASA SERVIS SHORTCUT -->
             <div class="card" style="margin-bottom: 0;">
                 <div class="card-header">
-                    <h3>⚙️ Master Jasa Servis</h3>
+                    <h3>Master Jasa Servis</h3>
                     <span class="badge badge-category">{{ $totalServices }} Layanan</span>
                 </div>
                 <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">
-                    Kelola daftar tindakan servis, estimasi waktu pengerjaan montir, dan tarif jasa servis bengkel.
+                    Kelola daftar tindakan servis sepeda motor, estimasi waktu pengerjaan montir, dan tarif jasa servis bengkel.
                 </p>
                 <div style="display: flex; gap: 0.8rem;">
                     <a href="{{ route('admin.services.index') }}" class="btn btn-secondary btn-sm" style="flex: 1;">
                         Daftar Jasa Servis
                     </a>
                     <a href="{{ route('admin.services.create') }}" class="btn btn-primary btn-sm" style="flex: 1;">
-                        ➕ Tambah Jasa
+                        Tambah Jasa
                     </a>
                 </div>
             </div>
@@ -376,7 +384,7 @@
     <div class="modal-overlay" id="restockModal">
         <div class="modal-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
-                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-main);">⚡ Restock Cepat Suku Cadang</h3>
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-main);">Restock Cepat Suku Cadang</h3>
                 <button type="button" class="alert-dismiss" onclick="closeRestockModal()">✕</button>
             </div>
 
@@ -413,7 +421,7 @@
 
                 <div style="display: flex; justify-content: flex-end; gap: 0.8rem;">
                     <button type="button" class="btn btn-secondary" onclick="closeRestockModal()">Batal</button>
-                    <button type="submit" class="btn btn-success">✅ Simpan Tambahan Stok</button>
+                    <button type="submit" class="btn btn-success">Simpan Tambahan Stok</button>
                 </div>
             </form>
         </div>

@@ -63,12 +63,12 @@
     <!-- HEADER -->
     <div class="page-header">
         <div class="page-title">
-            <h2>📑 Riwayat & Laporan Transaksi Kasir</h2>
+            <h2>Riwayat & Laporan Transaksi Kasir</h2>
             <p>Daftar seluruh kuitansi transaksi yang telah diproses di meja kasir bengkel.</p>
         </div>
         <div class="page-actions">
             <a href="{{ route('kasir.pos') }}" class="btn btn-primary">
-                💳 Buka Kasir Baru
+                Buka Kasir Baru
             </a>
         </div>
     </div>
@@ -82,7 +82,7 @@
             </div>
 
             <div class="search-box">
-                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pencarian Kendaraan</label>
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pencarian Sepeda Motor</label>
                 <input type="text" name="q" placeholder="Cari No. Polisi atau No. Antrean..." value="{{ request('q') }}" class="form-control">
             </div>
 
@@ -168,7 +168,7 @@
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('kasir.transactions.receipt', $t) }}" target="_blank" class="btn btn-secondary btn-sm">
-                                    🖨️ Cetak Nota
+                                    Cetak Nota
                                 </a>
                             </td>
                         </tr>

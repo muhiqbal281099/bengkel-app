@@ -195,12 +195,12 @@
     <!-- HEADER -->
     <div class="page-header">
         <div class="page-title">
-            <h2>💳 Kasir / Point of Sales (POS)</h2>
-            <p>Pilih antrean kendaraan, tambahkan suku cadang yang terpakai, dan proses pembayaran tagihan.</p>
+            <h2>Kasir / Point of Sales (POS)</h2>
+            <p>Pilih antrean sepeda motor, tambahkan suku cadang yang terpakai, dan proses pembayaran tagihan.</p>
         </div>
         <div class="page-actions">
             <a href="{{ route('kasir.dashboard') }}" class="btn btn-secondary">
-                ← Kembali ke Dashboard
+                Kembali ke Dashboard
             </a>
         </div>
     </div>
@@ -216,13 +216,13 @@
                 <!-- PILIH ANTREAN -->
                 <div class="card">
                     <div class="card-header" style="margin-bottom: 1rem;">
-                        <h3>1. Pilih Antrean Kendaraan</h3>
+                        <h3>1. Pilih Antrean Sepeda Motor</h3>
                     </div>
 
                     <div class="form-group">
                         <label for="queueSelect">Pilih Antrean yang Akan Dibayar</label>
                         <select name="queue_id" id="queueSelect" class="form-control" onchange="changeQueue(this.value)" required>
-                            <option value="">-- Pilih Antrean Kendaraan --</option>
+                            <option value="">-- Pilih Antrean Sepeda Motor --</option>
                             @foreach($unpaidQueues as $q)
                                 <option 
                                     value="{{ $q->id }}" 
@@ -248,7 +248,7 @@
                                 <div class="info-val" id="dispPolice">{{ $selectedQueue?->kendaraan->no_polisi ?? '-' }}</div>
                             </div>
                             <div>
-                                <div class="info-label">Kendaraan</div>
+                                <div class="info-label">Sepeda Motor</div>
                                 <div class="info-val" id="dispVehicle">{{ ($selectedQueue?->kendaraan->merk ?? '') . ' ' . ($selectedQueue?->kendaraan->model ?? '') }}</div>
                             </div>
                             <div>
@@ -278,12 +278,12 @@
                     <div class="card-header" style="margin-bottom: 1rem;">
                         <h3>2. Suku Cadang yang Digunakan</h3>
                         <button type="button" class="btn btn-secondary btn-sm" onclick="addPartRow()">
-                            ➕ Tambah Suku Cadang
+                            Tambah Suku Cadang
                         </button>
                     </div>
 
                     <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem;">
-                        Jika servis kendaraan membutuhkan penggantian sparepart/oli, tambahkan item di bawah ini:
+                        Jika servis sepeda motor membutuhkan penggantian sparepart/oli, tambahkan item di bawah ini:
                     </p>
 
                     <div id="partRowsContainer">
@@ -301,7 +301,7 @@
             <div>
                 <div class="summary-box">
                     <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--text-main);">
-                        🧾 Ringkasan Pembayaran
+                        Ringkasan Pembayaran
                     </h3>
 
                     <div class="bill-item">
@@ -327,13 +327,13 @@
                         <input type="hidden" name="metode_pembayaran" id="metodeInput" value="cash">
                         <div class="pay-methods">
                             <button type="button" class="pay-method-btn active" id="btnPayCash" onclick="setPaymentMethod('cash')">
-                                💵 Tunai (Cash)
+                                Tunai (Cash)
                             </button>
                             <button type="button" class="pay-method-btn" id="btnPayTransfer" onclick="setPaymentMethod('transfer')">
-                                🏦 Transfer
+                                Transfer
                             </button>
                             <button type="button" class="pay-method-btn" id="btnPayQris" onclick="setPaymentMethod('qris')">
-                                📱 QRIS
+                                QRIS
                             </button>
                         </div>
                     </div>
@@ -368,7 +368,7 @@
 
                     <!-- TOMBOL PROSES -->
                     <button type="submit" class="btn btn-primary" id="btnSubmitPayment" style="width: 100%; padding: 1rem; font-size: 1.05rem; font-weight: 800;">
-                        ✅ Selesaikan Pembayaran & Cetak Nota
+                        Selesaikan Pembayaran & Cetak Nota
                     </button>
                 </div>
             </div>
