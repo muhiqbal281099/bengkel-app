@@ -75,14 +75,39 @@
 
     <!-- FILTER BAR -->
     <div class="filter-card">
-        <form method="GET" action="{{ route('kasir.transactions.index') }}" class="filter-form">
+        <form method="GET" action="{{ route('kasir.transactions.index') }}" class="filter-form" id="filterForm">
             <div class="select-box">
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Rentang Waktu</label>
+                <select name="periode" id="periodeSelect" class="form-control" onchange="toggleDateInputs(); this.form.submit();">
+                    <option value="all" {{ request('periode', 'all') === 'all' && !request('tanggal') && !request('bulan') ? 'selected' : '' }}>
+                        Semua Riwayat (Default)
+                    </option>
+                    <option value="hari" {{ request('periode') === 'hari' || request()->filled('tanggal') ? 'selected' : '' }}>
+                        Berdasarkan Hari (Tanggal)
+                    </option>
+                    <option value="minggu" {{ request('periode') === 'minggu' ? 'selected' : '' }}>
+                        Minggu Ini
+                    </option>
+                    <option value="bulan" {{ request('periode') === 'bulan' || request()->filled('bulan') ? 'selected' : '' }}>
+                        Berdasarkan Bulan
+                    </option>
+                </select>
+            </div>
+
+            <!-- INPUT TANGGAL (JIKA FILTER HARI) -->
+            <div class="select-box" id="tanggalBox" style="{{ (request('periode') === 'hari' || request()->filled('tanggal')) ? '' : 'display: none;' }}">
                 <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pilih Tanggal</label>
                 <input type="date" name="tanggal" value="{{ request('tanggal', date('Y-m-d')) }}" class="form-control" onchange="this.form.submit()">
             </div>
 
+            <!-- INPUT BULAN (JIKA FILTER BULAN) -->
+            <div class="select-box" id="bulanBox" style="{{ (request('periode') === 'bulan' || request()->filled('bulan')) ? '' : 'display: none;' }}">
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pilih Bulan & Tahun</label>
+                <input type="month" name="bulan" value="{{ request('bulan', date('Y-m')) }}" class="form-control" onchange="this.form.submit()">
+            </div>
+
             <div class="search-box">
-                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pencarian Sepeda Motor</label>
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim); display: block; margin-bottom: 0.2rem;">Pencarian Sepeda Motor / Antrean</label>
                 <input type="text" name="q" placeholder="Cari No. Polisi atau No. Antrean..." value="{{ request('q') }}" class="form-control">
             </div>
 
@@ -96,9 +121,9 @@
                 </select>
             </div>
 
-            <div style="align-self: flex-end;">
+            <div style="align-self: flex-end; display: flex; gap: 0.5rem; align-items: center;">
                 <button type="submit" class="btn btn-secondary">Filter</button>
-                @if(request()->hasAny(['tanggal', 'q', 'metode']))
+                @if(request()->hasAny(['periode', 'tanggal', 'bulan', 'q', 'metode']) && (request('periode') !== 'all' || request()->hasAny(['tanggal', 'bulan', 'q', 'metode'])))
                     <a href="{{ route('kasir.transactions.index') }}" class="btn btn-sm" style="color: var(--text-dim); text-decoration: underline;">
                         Reset
                     </a>
@@ -110,7 +135,17 @@
     <!-- BANNER TOTAL OMZET -->
     <div class="omzet-banner">
         <div>
-            <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">Total Omzet Terfilter:</span>
+            <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">
+                @if(request('periode') === 'hari' || request()->filled('tanggal'))
+                    Total Omzet Hari Terfilter ({{ \Carbon\Carbon::parse(request('tanggal', date('Y-m-d')))->format('d/m/Y') }}):
+                @elseif(request('periode') === 'minggu')
+                    Total Omzet Minggu Ini:
+                @elseif(request('periode') === 'bulan' || request()->filled('bulan'))
+                    Total Omzet Bulan Terfilter ({{ request('bulan', date('F Y')) }}):
+                @else
+                    Total Omzet Seluruh Transaksi:
+                @endif
+            </span>
             <div style="font-size: 1.6rem; font-weight: 900; color: var(--primary);">
                 Rp {{ number_format($totalOmzet, 0, ',', '.') }}
             </div>
@@ -155,7 +190,7 @@
                                 </span>
                             </td>
                             <td>{{ $t->queue->kendaraan->user->name ?? '-' }}</td>
-                            <td>{{ $t->queue->service->nama_layanan ?? '-' }}</td>
+                            <td>{{ $t->queue->service_names }}</td>
                             <td>
                                 <span class="badge badge-category" style="text-transform: uppercase;">
                                     {{ $t->metode_pembayaran }}
@@ -191,4 +226,24 @@
         </div>
     @endif
 
+@endsection
+
+@section('scripts')
+<script>
+    function toggleDateInputs() {
+        const val = document.getElementById('periodeSelect').value;
+        const tglBox = document.getElementById('tanggalBox');
+        const blnBox = document.getElementById('bulanBox');
+        if (val === 'hari') {
+            tglBox.style.display = 'block';
+            blnBox.style.display = 'none';
+        } else if (val === 'bulan') {
+            tglBox.style.display = 'none';
+            blnBox.style.display = 'block';
+        } else {
+            tglBox.style.display = 'none';
+            blnBox.style.display = 'none';
+        }
+    }
+</script>
 @endsection

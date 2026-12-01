@@ -664,7 +664,7 @@
                             <div class="detail-item">
                                 <span class="detail-label">Layanan:</span>
                                 <span class="detail-value"
-                                    style="color: var(--primary);">{{ $q->service->nama_layanan ?? 'Servis Umum' }}</span>
+                                    style="color: var(--primary);">{{ $q->service_names }}</span>
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Mekanik/Montir:</span>

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FrontdeskController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\MontirController;
+use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\POSController;
 use App\Http\Controllers\QueueController;
 use App\Http\Controllers\ServiceController;
@@ -29,6 +30,7 @@ Route::middleware('auth')->group(function () {
             'kasir' => redirect()->route('kasir.dashboard'),
             'petugas' => redirect()->route('petugas.dashboard'),
             'montor' => redirect()->route('montir.dashboard'),
+            'pelanggan' => redirect()->route('pelanggan.dashboard'),
             default => view('dashboard'),
         };
     })->name('dashboard');
@@ -72,5 +74,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [MontirController::class, 'dashboard'])->name('dashboard');
         Route::get('/antrean/{queue}', [MontirController::class, 'show'])->name('antrean.show');
         Route::patch('/antrean/{queue}/status', [MontirController::class, 'updateStatus'])->name('antrean.update-status');
+        Route::post('/antrean/{queue}/services', [MontirController::class, 'addService'])->name('antrean.services.store');
+        Route::delete('/antrean/{queue}/services/{queueService}', [MontirController::class, 'deleteService'])->name('antrean.services.destroy');
+    });
+
+    // ─── GROUP: Pelanggan ────────────────────────────────────────────────────
+    Route::middleware('role:pelanggan')->prefix('pelanggan')->name('pelanggan.')->group(function () {
+        Route::get('/dashboard', [PelangganController::class, 'dashboard'])->name('dashboard');
+        Route::get('/servis-berjalan', [PelangganController::class, 'activeServices'])->name('active');
+        Route::get('/riwayat', [PelangganController::class, 'history'])->name('history');
+        Route::get('/riwayat/{transaction}/nota', [PelangganController::class, 'receipt'])->name('receipt');
+        Route::post('/layanan/{queueService}/konfirmasi', [PelangganController::class, 'confirmService'])->name('service.confirm');
     });
 });

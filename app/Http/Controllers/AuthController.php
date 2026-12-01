@@ -34,6 +34,8 @@ class AuthController extends Controller
                     ->with('success', "Selamat datang di Panel Frontdesk, {$name}!"),
                 'montor' => redirect()->route('montir.dashboard')
                     ->with('success', "Selamat datang, Mekanik {$name}!"),
+                'pelanggan' => redirect()->route('pelanggan.dashboard')
+                    ->with('success', "Selamat datang di Portal Pelanggan, {$name}!"),
                 default => redirect()->intended('/dashboard')
                     ->with('success', "Berhasil login sebagai {$role}."),
             };

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Queue;
+use App\Models\QueueService;
+use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +19,7 @@ class MontirController extends Controller
         $montirId = auth()->id();
 
         // Antrean aktif yang ditugaskan ke montir ini (atau belum ditugaskan mekanik)
-        $activeQueues = Queue::with(['kendaraan.user', 'service'])
+        $activeQueues = Queue::with(['kendaraan.user', 'service', 'queueServices.service'])
             ->where(function ($q) use ($montirId) {
                 $q->where('montor_id', $montirId)
                     ->orWhereNull('montor_id');
@@ -37,7 +39,7 @@ class MontirController extends Controller
             ->count();
 
         // Riwayat servis selesai oleh montir ini (terbaru berdasarkan waktu selesai)
-        $history = Queue::with(['kendaraan.user', 'service'])
+        $history = Queue::with(['kendaraan.user', 'service', 'queueServices.service'])
             ->where('montor_id', $montirId)
             ->where('status', 'completed')
             ->latest('updated_at')
@@ -77,17 +79,79 @@ class MontirController extends Controller
         };
 
         return redirect()
-            ->route('montir.dashboard')
+            ->back(fallback: route('montir.dashboard'))
             ->with('success', "Status antrean {$queue->nomor_antrean} diperbarui: {$statusLabel}.");
     }
 
     /**
-     * Detail Antrean untuk Montir (read & update catatan).
+     * Detail Antrean untuk Montir (read & update catatan, tambah/ubah layanan servis).
      */
     public function show(Queue $queue): View
     {
-        $queue->load(['kendaraan.user', 'service']);
+        $queue->load(['kendaraan.user', 'service', 'queueServices.service']);
+        $availableServices = Service::orderBy('nama_layanan')->get();
 
-        return view('montir.show', compact('queue'));
+        return view('montir.show', compact('queue', 'availableServices'));
+    }
+
+    /**
+     * Montir Menambah/Merekomendasikan Layanan Servis Berdasarkan Pemeriksaan.
+     */
+    public function addService(Request $request, Queue $queue): RedirectResponse
+    {
+        if ($queue->montor_id && (int) $queue->montor_id !== (int) auth()->id()) {
+            return back()->with('error', 'Anda tidak memiliki izin untuk mengubah antrean ini.');
+        }
+
+        if (in_array($queue->status, ['completed', 'cancelled'])) {
+            return back()->with('error', 'Tidak dapat menambah layanan pada antrean yang sudah selesai atau dibatalkan.');
+        }
+
+        $validated = $request->validate([
+            'service_id' => ['required', 'exists:services,id'],
+            'catatan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'service_id.required' => 'Pilih jenis layanan servis yang akan ditambahkan.',
+        ]);
+
+        $service = Service::findOrFail($validated['service_id']);
+
+        if (! $queue->montor_id) {
+            $queue->update(['montor_id' => auth()->id()]);
+        }
+
+        QueueService::create([
+            'queue_id' => $queue->id,
+            'service_id' => $service->id,
+            'biaya' => $service->biaya,
+            'status' => 'pending', // Menunggu konfirmasi persetujuan pelanggan
+            'catatan' => $validated['catatan'] ?: 'Rekomendasi tambahan hasil pemeriksaan teknis montir',
+            'added_by' => 'montor',
+        ]);
+
+        return back()->with('success', "Layanan '{$service->nama_layanan}' berhasil ditambahkan ke antrean dan dikirim ke pelanggan untuk konfirmasi.");
+    }
+
+    /**
+     * Hapus Layanan Servis dari Antrean oleh Montir.
+     */
+    public function deleteService(Queue $queue, QueueService $queueService): RedirectResponse
+    {
+        if ($queue->montor_id && (int) $queue->montor_id !== (int) auth()->id()) {
+            return back()->with('error', 'Anda tidak memiliki izin untuk mengubah antrean ini.');
+        }
+
+        if ($queueService->queue_id !== $queue->id) {
+            return back()->with('error', 'Layanan tidak valid untuk antrean ini.');
+        }
+
+        if ($queue->transaction()->exists()) {
+            return back()->with('error', 'Layanan tidak dapat dihapus karena transaksi sudah selesai dibayar.');
+        }
+
+        $namaLayanan = $queueService->service->nama_layanan ?? 'Layanan';
+        $queueService->delete();
+
+        return back()->with('success', "Layanan '{$namaLayanan}' berhasil dihapus dari antrean.");
     }
 }

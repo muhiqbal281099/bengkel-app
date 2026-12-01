@@ -84,9 +84,9 @@
                         </td>
                         <td>{{ $queue->kendaraan->user->name ?? '—' }}</td>
                         <td>
-                            <div style="font-weight: 600;">{{ $queue->service->nama_layanan }}</div>
+                            <div style="font-weight: 600;">{{ $queue->service_names }}</div>
                             <div style="font-size: 0.82rem; color: var(--text-dim);">
-                                Rp {{ number_format($queue->service->biaya, 0, ',', '.') }}
+                                Rp {{ number_format($queue->total_service_cost, 0, ',', '.') }}
                             </div>
                         </td>
                         <td>{{ $queue->montor->name ?? '<span style="color:var(--text-dim)">—</span>' }}</td>

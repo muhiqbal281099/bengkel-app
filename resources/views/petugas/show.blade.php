@@ -28,8 +28,8 @@
                     ['Pelanggan',    $queue->kendaraan->user->name ?? 'Walk-in'],
                     ['No. Polisi',   $queue->kendaraan->no_polisi],
                     ['Sepeda Motor', $queue->kendaraan->merk . ' ' . $queue->kendaraan->model . ' (' . $queue->kendaraan->tahun . ')'],
-                    ['Jenis Servis', $queue->service->nama_layanan],
-                    ['Biaya Jasa',   'Rp ' . number_format($queue->service->biaya, 0, ',', '.')],
+                    ['Jenis Servis', $queue->service_names],
+                    ['Total Biaya Jasa', 'Rp ' . number_format($queue->total_service_cost, 0, ',', '.')],
                     ['Mekanik',      $queue->montor->name ?? '— Belum ditugaskan'],
                     ['Didaftarkan',  $queue->created_at->format('d/m/Y H:i')],
                 ];
@@ -69,6 +69,34 @@
                 </td>
             </tr>
         </table>
+
+        @if($queue->queueServices->isNotEmpty())
+            <div style="margin-top: 1.2rem; padding: 1rem; background: var(--surface-secondary); border-radius: 12px; border: 1px solid var(--border-color);">
+                <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.6rem;">
+                    Rincian Layanan Servis ({{ $queue->queueServices->count() }})
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    @foreach($queue->queueServices as $qs)
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px dashed var(--border-color);">
+                            <div>
+                                <span style="font-weight: 700;">{{ $qs->service->nama_layanan ?? 'Servis' }}</span>
+                                @if($qs->status === 'pending')
+                                    <span class="badge badge-waiting" style="font-size: 0.72rem; margin-left: 0.4rem;">Menunggu Konfirmasi Pelanggan</span>
+                                @elseif($qs->status === 'rejected')
+                                    <span class="badge badge-cancelled" style="font-size: 0.72rem; margin-left: 0.4rem;">Ditolak Pelanggan</span>
+                                @endif
+                                @if($qs->catatan)
+                                    <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.15rem;">Catatan: {{ $qs->catatan }}</div>
+                                @endif
+                            </div>
+                            <div style="font-weight: 700; color: var(--accent);">
+                                Rp {{ number_format($qs->biaya, 0, ',', '.') }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
 
         @if($queue->catatan_servis)
             <div style="margin-top: 1.2rem; padding: 1rem; background: var(--surface-secondary); border-radius: 10px; border-left: 3px solid var(--accent);">

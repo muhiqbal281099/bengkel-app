@@ -54,9 +54,16 @@
                             </span>
                         </div>
                         <div style="font-size: 0.9rem; color: var(--text-muted);">
-                            {{ $queue->service?->nama_layanan ?? 'Servis Umum' }}
+                            <strong>{{ $queue->service_names }}</strong>
                             &bull; Pelanggan: {{ $queue->kendaraan?->user?->name ?? 'Walk-in' }}
                         </div>
+                        @if($queue->pending_services_count > 0)
+                            <div style="margin-top: 0.3rem;">
+                                <span class="badge badge-waiting" style="font-size: 0.75rem;">
+                                    ⚠️ {{ $queue->pending_services_count }} Rekomendasi Servis Menunggu Persetujuan Pelanggan
+                                </span>
+                            </div>
+                        @endif
                         @if($queue->catatan_servis)
                             <div style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.3rem;">
                                 {{ str($queue->catatan_servis)->limit(80) }}
@@ -92,6 +99,10 @@
                                 Mulai Pengecekan
                             </button>
                         </form>
+                        <button type="button" class="btn btn-success btn-sm" style="width: 100%;"
+                                onclick="openCompleteModal('{{ route('montir.antrean.update-status', $queue) }}', '{{ $queue->nomor_antrean }}')">
+                            Tandai Selesai Langsung
+                        </button>
                     @elseif($queue->status === 'checking')
                         <form method="POST" action="{{ route('montir.antrean.update-status', $queue) }}">
                             @csrf @method('PATCH')
@@ -100,6 +111,10 @@
                                 Mulai Servis
                             </button>
                         </form>
+                        <button type="button" class="btn btn-success btn-sm" style="width: 100%;"
+                                onclick="openCompleteModal('{{ route('montir.antrean.update-status', $queue) }}', '{{ $queue->nomor_antrean }}')">
+                            Tandai Selesai
+                        </button>
                     @elseif($queue->status === 'in_service')
                         <button type="button" class="btn btn-success btn-sm" style="width: 100%;"
                                 onclick="openCompleteModal('{{ route('montir.antrean.update-status', $queue) }}', '{{ $queue->nomor_antrean }}')">

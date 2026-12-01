@@ -145,36 +145,59 @@
         <!-- SERVIS & MEKANIK (selalu tampil) -->
         <hr style="border: none; border-top: 1.5px solid var(--border-color); margin: 1.5rem 0;">
 
-        <div class="form-row">
-            <div class="form-group">
-                <label for="service_id" class="form-label">Jenis Layanan Servis *</label>
-                <select name="service_id" id="service_id"
-                        class="form-control {{ $errors->has('service_id') ? 'is-invalid' : '' }}" required>
-                    <option value="">-- Pilih jenis servis sepeda motor --</option>
-                    @foreach($services as $service)
-                        <option value="{{ $service->id }}" {{ old('service_id') == $service->id ? 'selected' : '' }}>
-                            {{ $service->nama_layanan }} — Rp {{ number_format($service->biaya, 0, ',', '.') }}
-                            (± {{ $service->durasi_estimasi }} menit)
-                        </option>
-                    @endforeach
-                </select>
-                @error('service_id')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
+        <div class="form-group">
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Jenis Layanan Servis * <span style="font-size: 0.82rem; font-weight: normal; color: var(--text-dim);">(Dapat memilih lebih dari 1 layanan)</span></span>
+                <span id="serviceCountBadge" style="font-size: 0.8rem; background: var(--accent-light); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 700;">0 Layanan Dipilih</span>
+            </label>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; margin-top: 0.6rem;">
+                @foreach($services as $service)
+                    @php
+                        $isSelected = (is_array(old('service_ids')) && in_array($service->id, old('service_ids'))) || old('service_id') == $service->id;
+                    @endphp
+                    <label class="service-card-label" style="display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.9rem 1.1rem; border: 1.5px solid {{ $isSelected ? 'var(--accent)' : 'var(--border-color)' }}; border-radius: 12px; background: {{ $isSelected ? 'var(--accent-light)' : 'var(--surface-secondary)' }}; cursor: pointer; transition: all 0.2s ease;">
+                        <input type="checkbox" name="service_ids[]" value="{{ $service->id }}"
+                               data-biaya="{{ $service->biaya }}"
+                               data-nama="{{ $service->nama_layanan }}"
+                               class="service-checkbox-item"
+                               {{ $isSelected ? 'checked' : '' }}
+                               style="margin-top: 0.25rem; width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;"
+                               onchange="onServiceSelectionChange(this)">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+                                {{ $service->nama_layanan }}
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; font-size: 0.85rem;">
+                                <span style="color: var(--accent); font-weight: 800;">Rp {{ number_format($service->biaya, 0, ',', '.') }}</span>
+                                <span style="color: var(--text-dim); font-size: 0.8rem;">± {{ $service->durasi_estimasi }} menit</span>
+                            </div>
+                        </div>
+                    </label>
+                @endforeach
             </div>
 
-            <div class="form-group">
-                <label for="montor_id" class="form-label">Penugasan Mekanik</label>
-                <select name="montor_id" id="montor_id" class="form-control">
-                    <option value="">-- Belum ditugaskan --</option>
-                    @foreach($montirs as $montir)
-                        <option value="{{ $montir->id }}" {{ old('montor_id') == $montir->id ? 'selected' : '' }}>
-                            {{ $montir->name }}
-                        </option>
-                    @endforeach
-                </select>
-                <div class="hint">Bisa ditugaskan belakangan setelah pengecekan awal.</div>
+            @error('service_ids')
+                <div class="invalid-feedback" style="display: block; margin-top: 0.6rem;">{{ $message }}</div>
+            @enderror
+
+            <!-- ESTIMASI TOTAL JASA -->
+            <div style="margin-top: 0.8rem; padding: 0.8rem 1.2rem; background: var(--surface-secondary); border-radius: 10px; border-left: 4px solid var(--accent); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">Total Estimasi Biaya Jasa:</span>
+                <span id="totalBiayaJasaText" style="font-size: 1.15rem; font-weight: 900; color: var(--accent);">Rp 0</span>
             </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+            <label for="montor_id" class="form-label">Penugasan Mekanik</label>
+            <select name="montor_id" id="montor_id" class="form-control">
+                <option value="">-- Belum ditugaskan (Bisa ditugaskan nanti setelah pengecekan awal) --</option>
+                @foreach($montirs as $montir)
+                    <option value="{{ $montir->id }}" {{ old('montor_id') == $montir->id ? 'selected' : '' }}>
+                        {{ $montir->name }}
+                    </option>
+                @endforeach
+            </select>
         </div>
 
         <div class="form-group">
@@ -216,5 +239,32 @@
             this.value = this.value.toUpperCase();
         });
     }
+
+    function onServiceSelectionChange(input) {
+        const card = input.closest('.service-card-label');
+        if (input.checked) {
+            card.style.borderColor = 'var(--accent)';
+            card.style.background = 'var(--accent-light)';
+        } else {
+            card.style.borderColor = 'var(--border-color)';
+            card.style.background = 'var(--surface-secondary)';
+        }
+        recalculateServiceSummary();
+    }
+
+    function recalculateServiceSummary() {
+        const checkboxes = document.querySelectorAll('.service-checkbox-item:checked');
+        let total = 0;
+        checkboxes.forEach(cb => {
+            total += parseFloat(cb.dataset.biaya || 0);
+        });
+        const count = checkboxes.length;
+        const countBadge = document.getElementById('serviceCountBadge');
+        const totalText = document.getElementById('totalBiayaJasaText');
+        if (countBadge) countBadge.textContent = count + ' Layanan Dipilih';
+        if (totalText) totalText.textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    document.addEventListener('DOMContentLoaded', recalculateServiceSummary);
 </script>
 @endsection

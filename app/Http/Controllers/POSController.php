@@ -23,16 +23,16 @@ class POSController extends Controller
         $totalCountToday = $todayTransactions->count();
         $totalIncomeToday = $todayTransactions->sum('total_pembayaran');
 
-        // Antrean hari ini yang belum diproses transaksinya
-        $unpaidQueues = Queue::with(['kendaraan.user', 'service', 'montor'])
-            ->whereDate('created_at', today())
+        // Antrean yang belum diproses transaksinya
+        $unpaidQueues = Queue::with(['kendaraan.user', 'service', 'queueServices.service', 'montor'])
             ->whereDoesntHave('transaction')
+            ->whereNotIn('status', ['cancelled'])
             ->orderByRaw("CASE WHEN status = 'completed' THEN 1 WHEN status = 'in_service' THEN 2 WHEN status = 'checking' THEN 3 WHEN status = 'waiting' THEN 4 ELSE 5 END")
             ->orderBy('id', 'asc')
             ->get();
 
         // 10 transaksi terakhir hari ini
-        $recentTransactions = Transaction::with(['queue.kendaraan.user', 'queue.service', 'kasir'])
+        $recentTransactions = Transaction::with(['queue.kendaraan.user', 'queue.service', 'queue.queueServices.service', 'kasir'])
             ->whereDate('created_at', today())
             ->latest()
             ->take(10)
@@ -52,9 +52,9 @@ class POSController extends Controller
     public function create(Request $request): View
     {
         // Antrean yang bisa dipilih (yang belum dibayar)
-        $unpaidQueues = Queue::with(['kendaraan.user', 'service', 'montor'])
-            ->whereDate('created_at', today())
+        $unpaidQueues = Queue::with(['kendaraan.user', 'service', 'queueServices.service', 'montor'])
             ->whereDoesntHave('transaction')
+            ->whereNotIn('status', ['cancelled'])
             ->orderByRaw("CASE WHEN status = 'completed' THEN 1 WHEN status = 'in_service' THEN 2 WHEN status = 'checking' THEN 3 WHEN status = 'waiting' THEN 4 ELSE 5 END")
             ->orderBy('id', 'asc')
             ->get();
@@ -62,7 +62,7 @@ class POSController extends Controller
         // Antrean yang sedang aktif dipilih (jika ada param queue_id)
         $selectedQueue = null;
         if ($request->filled('queue_id')) {
-            $selectedQueue = Queue::with(['kendaraan.user', 'service', 'montor'])
+            $selectedQueue = Queue::with(['kendaraan.user', 'service', 'queueServices.service', 'montor'])
                 ->find($request->queue_id);
         }
 
@@ -91,14 +91,14 @@ class POSController extends Controller
             'metode_pembayaran.required' => 'Pilih metode pembayaran.',
         ]);
 
-        $queue = Queue::with('service')->findOrFail($validated['queue_id']);
+        $queue = Queue::with(['service', 'queueServices.service'])->findOrFail($validated['queue_id']);
 
         // Pastikan antrean belum pernah dibayar sebelumnya
         if ($queue->transaction()->exists()) {
             return back()->with('error', 'Antrean ini sudah selesai dibayar sebelumnya!');
         }
 
-        $biayaJasa = $queue->service->biaya ?? 0;
+        $biayaJasa = $queue->total_service_cost;
         $totalSparepart = 0;
         $itemsToProcess = [];
 
@@ -177,6 +177,7 @@ class POSController extends Controller
         $transaction->load([
             'queue.kendaraan.user',
             'queue.service',
+            'queue.queueServices.service',
             'queue.montor',
             'details.sparepart',
             'kasir',
@@ -189,37 +190,62 @@ class POSController extends Controller
 
     /**
      * Riwayat Seluruh Transaksi Pembayaran Kasir.
+     * Default: Menampilkan SELURUH riwayat transaksi tanpa batasan waktu.
+     * Filter aktif: Menampilkan riwayat berdasarkan hari (tanggal), minggu, maupun bulan.
      */
     public function index(Request $request): View
     {
-        $query = Transaction::with(['queue.kendaraan.user', 'queue.service', 'kasir']);
+        $query = Transaction::with(['queue.kendaraan.user', 'queue.service', 'queue.queueServices.service', 'kasir']);
 
-        // Filter tanggal
-        if ($request->filled('tanggal')) {
-            $query->whereDate('created_at', $request->tanggal);
-        } else {
-            // Default: hari ini
-            $query->whereDate('created_at', today());
+        // Filter periode (default: 'all' -> seluruh riwayat transaksi)
+        $periode = $request->input('periode', 'all');
+
+        if ($request->filled('tanggal') || $periode === 'hari') {
+            $tanggal = $request->input('tanggal', date('Y-m-d'));
+            $query->whereDate('created_at', $tanggal);
+        } elseif ($periode === 'minggu') {
+            $query->whereBetween('created_at', [
+                now()->startOfWeek()->startOfDay(),
+                now()->endOfWeek()->endOfDay(),
+            ]);
+        } elseif ($periode === 'bulan') {
+            if ($request->filled('bulan')) {
+                $parts = explode('-', $request->bulan);
+                if (count($parts) === 2) {
+                    $query->whereYear('created_at', (int) $parts[0])
+                        ->whereMonth('created_at', (int) $parts[1]);
+                } else {
+                    $query->whereYear('created_at', now()->year)
+                        ->whereMonth('created_at', now()->month);
+                }
+            } else {
+                $query->whereYear('created_at', now()->year)
+                    ->whereMonth('created_at', now()->month);
+            }
         }
 
-        // Filter pencarian
+        // Filter pencarian (No. Polisi atau No. Antrean)
         if ($request->filled('q')) {
             $keyword = trim($request->q);
-            $query->whereHas('queue.kendaraan', function ($q) use ($keyword) {
-                $q->where('no_polisi', 'like', "%{$keyword}%");
-            })->orWhereHas('queue', function ($q) use ($keyword) {
-                $q->where('nomor_antrean', 'like', "%{$keyword}%");
+            $query->where(function ($subQ) use ($keyword) {
+                $subQ->whereHas('queue.kendaraan', function ($kQ) use ($keyword) {
+                    $kQ->where('no_polisi', 'like', "%{$keyword}%");
+                })->orWhereHas('queue', function ($qQ) use ($keyword) {
+                    $qQ->where('nomor_antrean', 'like', "%{$keyword}%");
+                });
             });
         }
 
-        // Filter metode
+        // Filter metode pembayaran
         if ($request->filled('metode')) {
             $query->where('metode_pembayaran', $request->metode);
         }
 
-        $transactions = $query->latest()->paginate(15)->withQueryString();
-        $totalOmzet = $transactions->sum('total_pembayaran');
+        // Hitung total omzet dari seluruh data hasil filter
+        $totalOmzet = (clone $query)->sum('total_pembayaran');
 
-        return view('kasir.transactions.index', compact('transactions', 'totalOmzet'));
+        $transactions = $query->latest()->paginate(15)->withQueryString();
+
+        return view('kasir.transactions.index', compact('transactions', 'totalOmzet', 'periode'));
     }
 }

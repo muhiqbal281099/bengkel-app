@@ -22,7 +22,7 @@ Aplikasi ini dibangun menggunakan framework **Laravel 11** dan berjalan optimal 
 Anda dapat mengakses sistem melalui web browser (Google Chrome, Microsoft Edge, Mozilla Firefox) melalui salah satu link berikut:
 
 - **Layar Monitor Antrean Publik**:
-  👉 [http://localhost/bengkel-app/public](http://localhost/bengkel-app/public) atau [http://bengkel-app.test](http://bengkel-app.test)
+  👉 [](http://localhost/bengkel-app/public) atau [http://bengkel-app.test](http://bengkel-app.test)
 - **Halaman Login Staf Bengkel**:
   👉 [http://localhost/bengkel-app/public/login](http://localhost/bengkel-app/public/login) atau [http://bengkel-app.test/login](http://bengkel-app.test/login)
 - **Manual Book / Panduan Lengkap**:

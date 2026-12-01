@@ -166,11 +166,11 @@
                                 </div>
                             </td>
                             <td>
-                                <span style="font-weight: 600;">{{ $q->service->nama_layanan ?? 'Servis Umum' }}</span>
+                                <span style="font-weight: 600;">{{ $q->service_names }}</span>
                             </td>
                             <td>
                                 <span style="font-weight: 700; color: var(--success);">
-                                    Rp {{ number_format($q->service->biaya ?? 0, 0, ',', '.') }}
+                                    Rp {{ number_format($q->total_service_cost, 0, ',', '.') }}
                                 </span>
                             </td>
                             <td>{{ $q->montor->name ?? '-' }}</td>
@@ -241,7 +241,7 @@
                                 </strong>
                             </td>
                             <td>{{ $trans->queue->kendaraan->user->name ?? '-' }}</td>
-                            <td>{{ $trans->queue->service->nama_layanan ?? '-' }}</td>
+                            <td>{{ $trans->queue->service_names }}</td>
                             <td>
                                 <span class="badge badge-category" style="text-transform: uppercase;">
                                     {{ $trans->metode_pembayaran }}

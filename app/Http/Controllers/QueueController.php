@@ -16,7 +16,7 @@ class QueueController extends Controller
         $setting = BengkelSetting::getSettings();
 
         // Ambil antrean hari ini yang aktif & selesai servis (waiting, checking, in_service, completed)
-        $queues = Queue::with(['kendaraan', 'service', 'montor'])
+        $queues = Queue::with(['kendaraan', 'service', 'queueServices.service', 'montor'])
             ->whereDate('created_at', today())
             ->whereIn('status', ['waiting', 'checking', 'in_service', 'completed'])
             ->orderByRaw("CASE status WHEN 'in_service' THEN 1 WHEN 'checking' THEN 2 WHEN 'waiting' THEN 3 WHEN 'completed' THEN 4 ELSE 5 END")

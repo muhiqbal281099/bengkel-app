@@ -149,19 +149,28 @@
 
     /* PRINT STYLES */
     @media print {
-        body {
+        @page {
+            size: auto;
+            margin: 8mm 10mm;
+        }
+
+        html, body {
             background: #fff !important;
             color: #000 !important;
             padding: 0 !important;
             margin: 0 !important;
+            height: auto !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
 
-        .navbar, .footer, .btn, .page-header, .alert, .btn-theme-toggle {
+        .navbar, .footer, .btn, .page-header, .alert, .btn-theme-toggle, .no-print {
             display: none !important;
         }
 
-        .container {
+        .container, .receipt-container {
             max-width: 100% !important;
+            width: 100% !important;
             padding: 0 !important;
             margin: 0 !important;
         }
@@ -172,6 +181,79 @@
             padding: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
+            page-break-inside: auto;
+        }
+
+        .receipt-header {
+            padding-bottom: 0.7rem !important;
+            margin-bottom: 0.8rem !important;
+        }
+
+        .receipt-logo {
+            width: 48px !important;
+            height: 48px !important;
+        }
+
+        .receipt-title h2 {
+            font-size: 1.25rem !important;
+        }
+
+        .receipt-meta {
+            padding: 0.6rem 0.8rem !important;
+            margin-bottom: 0.8rem !important;
+            gap: 0.35rem 0.8rem !important;
+            font-size: 0.82rem !important;
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            -webkit-print-color-adjust: exact !important;
+        }
+
+        .receipt-table {
+            margin-bottom: 0.8rem !important;
+            font-size: 0.85rem !important;
+        }
+
+        .receipt-table th {
+            padding: 0.35rem 0.4rem !important;
+            font-size: 0.75rem !important;
+        }
+
+        .receipt-table td {
+            padding: 0.4rem 0.4rem !important;
+            font-size: 0.82rem !important;
+        }
+
+        .receipt-summary {
+            margin-bottom: 0.8rem !important;
+            font-size: 0.85rem !important;
+            page-break-inside: avoid;
+        }
+
+        .summary-row {
+            padding: 0.25rem 0 !important;
+        }
+
+        .summary-row.grand-total {
+            font-size: 1.05rem !important;
+            padding-top: 0.5rem !important;
+            margin-top: 0.3rem !important;
+        }
+
+        .sign-section {
+            margin-top: 0.8rem !important;
+            padding: 0 1rem !important;
+            font-size: 0.8rem !important;
+            page-break-inside: avoid;
+        }
+
+        .sign-space {
+            height: 35px !important;
+        }
+
+        .receipt-footer {
+            padding-top: 0.6rem !important;
+            font-size: 0.75rem !important;
+            page-break-inside: avoid;
         }
     }
 </style>
@@ -267,17 +349,36 @@
                 </thead>
                 <tbody>
                     <!-- JASA SERVIS -->
-                    <tr>
-                        <td>
-                            <strong>[JASA] {{ $transaction->queue->service->nama_layanan ?? 'Servis Sepeda Motor' }}</strong>
-                            <div style="font-size: 0.78rem; color: #64748b;">
-                                Durasi estimasi: {{ $transaction->queue->service->durasi_estimasi ?? '-' }} Menit
-                            </div>
-                        </td>
-                        <td style="text-align: center;">1</td>
-                        <td style="text-align: right;">{{ number_format($transaction->total_biaya_jasa, 0, ',', '.') }}</td>
-                        <td style="text-align: right; font-weight: 700;">{{ number_format($transaction->total_biaya_jasa, 0, ',', '.') }}</td>
-                    </tr>
+                    @php
+                        $confirmedServices = $transaction->queue->queueServices->where('status', 'confirmed');
+                    @endphp
+                    @if($confirmedServices->isNotEmpty())
+                        @foreach($confirmedServices as $qs)
+                            <tr>
+                                <td>
+                                    <strong>[JASA] {{ $qs->service->nama_layanan ?? 'Servis Sepeda Motor' }}</strong>
+                                    <div style="font-size: 0.78rem; color: #64748b;">
+                                        Durasi estimasi: {{ $qs->service->durasi_estimasi ?? '-' }} Menit
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">1</td>
+                                <td style="text-align: right;">{{ number_format($qs->biaya, 0, ',', '.') }}</td>
+                                <td style="text-align: right; font-weight: 700;">{{ number_format($qs->biaya, 0, ',', '.') }}</td>
+                            </tr>
+                        @endforeach
+                    @else
+                        <tr>
+                            <td>
+                                <strong>[JASA] {{ $transaction->queue->service->nama_layanan ?? 'Servis Sepeda Motor' }}</strong>
+                                <div style="font-size: 0.78rem; color: #64748b;">
+                                    Durasi estimasi: {{ $transaction->queue->service->durasi_estimasi ?? '-' }} Menit
+                                </div>
+                            </td>
+                            <td style="text-align: center;">1</td>
+                            <td style="text-align: right;">{{ number_format($transaction->total_biaya_jasa, 0, ',', '.') }}</td>
+                            <td style="text-align: right; font-weight: 700;">{{ number_format($transaction->total_biaya_jasa, 0, ',', '.') }}</td>
+                        </tr>
+                    @endif
 
                     <!-- SPAREPART / OLI -->
                     @forelse($transaction->details as $item)

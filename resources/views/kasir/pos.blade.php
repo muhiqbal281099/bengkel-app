@@ -230,11 +230,11 @@
                                     data-police="{{ $q->kendaraan->no_polisi ?? '-' }}"
                                     data-vehicle="{{ ($q->kendaraan->merk ?? '') . ' ' . ($q->kendaraan->model ?? '') }}"
                                     data-owner="{{ $q->kendaraan->user->name ?? 'Pelanggan Umum' }}"
-                                    data-service="{{ $q->service->nama_layanan ?? '-' }}"
-                                    data-cost="{{ $q->service->biaya ?? 0 }}"
+                                    data-service="{{ $q->service_names }}"
+                                    data-cost="{{ $q->total_service_cost }}"
                                     data-mechanic="{{ $q->montor->name ?? '-' }}"
                                     data-notes="{{ $q->catatan_servis ?? '-' }}">
-                                    [{{ $q->nomor_antrean }}] {{ $q->kendaraan->no_polisi ?? '-' }} &bull; {{ $q->kendaraan->model ?? '' }} ({{ $q->service->nama_layanan ?? '' }})
+                                    [{{ $q->nomor_antrean }}] {{ $q->kendaraan->no_polisi ?? '-' }} &bull; {{ $q->kendaraan->model ?? '' }} ({{ $q->service_names }})
                                 </option>
                             @endforeach
                         </select>
@@ -262,10 +262,10 @@
                             <div style="grid-column: span 2;">
                                 <div class="info-label">Tindakan Jasa Servis</div>
                                 <div class="info-val" style="color: var(--primary);">
-                                    <span id="dispService">{{ $selectedQueue?->service->nama_layanan ?? '-' }}</span> 
+                                    <span id="dispService">{{ $selectedQueue?->service_names ?? '-' }}</span> 
                                     &bull; 
                                     <strong style="color: var(--success);" id="dispServiceCostText">
-                                        Rp {{ number_format($selectedQueue?->service->biaya ?? 0, 0, ',', '.') }}
+                                        Rp {{ number_format($selectedQueue?->total_service_cost ?? 0, 0, ',', '.') }}
                                     </strong>
                                 </div>
                             </div>
@@ -379,7 +379,7 @@
     <!-- DATA SPAREPART UNTUK JAVASCRIPT -->
     <script>
         const sparepartsData = @json($spareparts);
-        let currentServiceCost = {{ $selectedQueue?->service->biaya ?? 0 }};
+        let currentServiceCost = {{ $selectedQueue?->total_service_cost ?? 0 }};
         let rowCounter = 0;
 
         function formatRupiah(num) {
